@@ -121,12 +121,13 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
   assert.match(html, /rel="describedby" href="https:\/\/jonathantelep\.com\/llms\.txt"/);
   assert.match(html, /<h1 class="name">Jonathan Telep<\/h1>/);
   assert.match(html, /I make things for the internet\./);
-  assert.match(html, /src="public\/jon\.png"/);
+  assert.match(html, /src="public\/shelf\/jon-color\.jpg"/);
+  assert.doesNotMatch(html, /grayscale\s*\(/);
   assert.doesNotMatch(html, /<form id="request-form"/);
   assert.doesNotMatch(html, /\u2013|\u2014|&ndash;|&mdash;/);
-  const pieces = [...html.matchAll(/<a class="piece"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(pieces.length, 17);
-  for (const href of [
+  assert.doesNotMatch(html, /Let's Talk Statistics|Wat Shall I Eat|letstalkstatistics|watshallieat/);
+  const pieces = [...html.matchAll(/<a class="visit"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(pieces, [
     'https://dedi.run',
     'https://thepriceofkings.com',
     'https://starterloot.com',
@@ -137,10 +138,20 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
     'https://minesswept.com',
     'https://openmedina.org',
     'https://publaish.com',
-    'https://telep.tools',
-  ]) assert.ok(pieces.includes(href), href);
-  assert.ok(!pieces.some((href) => href.includes('letstalkstatistics')));
+    'https://tariffrefundready.com',
+    'https://agenticcommercecheck.com',
+    'https://aichatbotlaws.com',
+    'https://easydataquality.com',
+    'https://publaish.com/refunds',
+  ]);
   assert.ok(html.includes('>Visit</'));
+  assert.match(html, /starterloot-open/);
+  assert.match(html, /bloomer-bloom/);
+  assert.match(html, /minesswept-flag/);
+  assert.match(html, /loading="lazy"/);
+  const css = await readFile('shelf.css', 'utf8');
+  assert.doesNotMatch(css, /\.portrait[^{]*\{[^}]*filter\s*:/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
 test('nginx serves crawler files as text/plain without SPA fallback', async () => {

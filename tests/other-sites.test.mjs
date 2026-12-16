@@ -8,7 +8,6 @@ const SITES = [
   ['https://starterloot.com/', 'StarterLoot, free AI tools for game devs'],
   ['https://publaish.com/', 'Publaish, AI search visibility tracker'],
   ['https://openmedina.org/', 'OpenMedina, open government for Medina County'],
-  ['https://letstalkstatistics.com/', "Let's Talk Statistics, official figures with sources"],
   ['https://minesswept.com/', 'minesSwept, shared giant minesweeper'],
   ['https://memes.telep.io/', 'telep.io memes'],
   ['https://white.telep.io/', 'white.telep.io, filming light and camera test'],

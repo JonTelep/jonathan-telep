@@ -31,7 +31,7 @@
     <link rel="alternate" type="text/markdown" href="https://jonathantelep.com/about.md" title="Plain-text profile">
     <link rel="alternate" type="text/markdown" href="https://jonathantelep.com/resume.md" title="Resume">
     <link rel="alternate" type="text/plain" href="https://jonathantelep.com/llms-full.txt" title="Full hireable profile">
-    <link rel="preload" as="image" href="public/jon.png">
+    <link rel="preload" as="image" href="public/shelf/jon-color.jpg">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -44,7 +44,7 @@
           "jobTitle": "Senior Software Engineer",
           "description": "Jonathan Telep makes things for the internet from Cleveland, Ohio. Senior software engineer and founder of Telep IO. Builds games, news, and tools including dedi.run, The Price of Kings, StarterLoot, Sumvid, Bloomer.news, minesSwept, and OpenMedina.",
           "url": "https://jonathantelep.com",
-          "image": "https://jonathantelep.com/public/jon.png",
+          "image": "https://jonathantelep.com/public/shelf/jon-color.jpg",
           "worksFor": { "@id": "https://www.redhat.com/#organization" },
           "founder": { "@id": "https://telep.io/#organization" },
           "sameAs": [
@@ -122,12 +122,13 @@
     <link rel="icon" type="image/png" href="public/grapevine.png" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" href="public/grapevine-white.png" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="shelf.css">
+
 </head>
 <body>
     <a class="skip" href="#projects">Skip to projects</a>
     <header class="top">
         <div class="who">
-            <img class="portrait" src="public/jon.png" width="343" height="343" alt="Portrait of Jonathan Telep">
+            <img class="portrait" src="public/shelf/jon-color.jpg" width="600" height="600" alt="Portrait of Jonathan Telep" fetchpriority="high">
             <div>
                 <h1 class="name">Jonathan Telep</h1>
                 <p class="tagline">I make things for the internet.</p>
@@ -140,336 +141,293 @@
     </header>
 
     <nav class="shelves" id="projects" aria-label="Projects">
-        <a class="piece" data-obj="controller" href="https://dedi.run" target="_blank" rel="noopener noreferrer" aria-label="dedi.run. Launch any game instantly. Visit. Opens in a new tab.">
-            <span class="caption"><strong>dedi.run</strong><span class="desc">Launch any game instantly.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:124px"><svg viewBox="0 0 160 108" aria-hidden="true">
-                <path fill="#242424" d="M49 32h62c12 0 22 5 29 15 9 14 13 36 2 48-8 9-18 6-23-5-4-10-8-15-18-15H59c-10 0-14 5-18 15-5 11-15 14-23 5-11-12-7-34 2-48 7-10 17-15 29-15z"/>
-                <path fill="#3a3a3a" opacity=".55" d="M52 36h56c9 0 16 3 21 10-8 3-22 5-49 5-20 0-36-1-48-6 4-6 12-9 20-9z"/>
-                <path fill="#141414" d="M40 52h8v-7h7v7h8v7h-8v8h-7v-8h-8z"/>
-                <circle cx="118" cy="46" r="4.2" fill="#3dba7a"/>
-                <circle cx="128" cy="56" r="4.2" fill="#e15b5b"/>
-                <circle cx="118" cy="66" r="4.2" fill="#4d8dff"/>
-                <circle cx="108" cy="56" r="4.2" fill="#e6c14a"/>
-                <ellipse cx="72" cy="70" rx="8" ry="5.5" fill="#111"/>
-                <ellipse cx="72" cy="68.4" rx="5" ry="3.2" fill="#555"/>
-                <ellipse cx="94" cy="60" rx="8" ry="5.5" fill="#111"/>
-                <ellipse cx="94" cy="58.4" rx="5" ry="3.2" fill="#555"/>
-                <rect class="screen" x="70" y="40" width="28" height="14" rx="2" fill="#0c0c0c"/>
-                <circle class="led" cx="78" cy="47" r="1.7" fill="#1a2e22"/>
-                <g class="blip">
-                    <circle cx="84" cy="47" r="1.15" fill="#143222"/>
-                    <circle cx="88.5" cy="47" r="1.15" fill="#143222"/>
-                    <circle cx="93" cy="47" r="1.15" fill="#143222"/>
-                </g>
-            </svg></span>
-            <span class="label">dedi.run</span>
-        </a>
+        <div class="band" data-per="9">
+            <div class="shelf">
+                <div class="items">
+                <div class="piece" data-motion="wiggle">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-dedi">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/dedi.webp" type="image/webp">
+                            <img src="public/shelf/dedi.png" width="566" height="431" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="crown" href="https://thepriceofkings.com" target="_blank" rel="noopener noreferrer" aria-label="The Price of Kings. A game where every crown has a price. Visit. Opens in a new tab.">
-            <span class="caption"><strong>The Price of Kings</strong><span class="desc">A game where every crown has a price.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:100px"><svg viewBox="0 0 120 100" aria-hidden="true">
-                <g class="crown">
-                    <path fill="#e0b03c" d="M14 76 L26 34 L44 54 L60 14 L76 54 L94 34 L106 76 Z"/>
-                    <path fill="#f6de8a" opacity=".75" d="M20 76 L30 40 L44 56 L60 22 L66 32 L50 58 L34 44 L24 76 Z"/>
-                    <rect x="12" y="74" width="96" height="12" rx="2" fill="#c8962c"/>
-                    <rect x="12" y="74" width="96" height="4" fill="#f3e0a0"/>
-                    <circle cx="60" cy="46" r="5" fill="#8d2f34"/>
-                    <circle cx="58.2" cy="44.4" r="1.6" fill="#f7d0cc"/>
-                    <circle cx="26" cy="34" r="3.4" fill="#f8e7b0"/>
-                    <circle cx="60" cy="14" r="3.4" fill="#f8e7b0"/>
-                    <circle cx="94" cy="34" r="3.4" fill="#f8e7b0"/>
-                    <path class="glint" d="M40 16 h6 L30 78 h-6 Z" fill="#fff" opacity="0"/>
-                    <g class="sparks">
-                        <circle class="spark" cx="12" cy="28" r="2.1" fill="#f8e7b0"/>
-                        <circle class="spark" cx="108" cy="24" r="1.6" fill="#fff"/>
-                        <circle class="spark" cx="60" cy="4" r="1.6" fill="#f8e7b0"/>
-                    </g>
-                </g>
-            </svg></span>
-            <span class="label">The Price of Kings</span>
-        </a>
+                        </span>
+                        <span class="label">dedi.run</span>
+                    </button>
+                    <div class="caption" id="cap-dedi">
+                        <strong>dedi.run</strong>
+                        <span class="desc">Launch any game instantly.</span>
+                        <a class="visit" href="https://dedi.run" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit dedi.run">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="glint">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-kings">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/priceofkings.webp" type="image/webp">
+                            <img src="public/shelf/priceofkings.png" width="587" height="503" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="chest" href="https://starterloot.com" target="_blank" rel="noopener noreferrer" aria-label="StarterLoot. Free AI tools for game devs. Visit. Opens in a new tab.">
-            <span class="caption"><strong>StarterLoot</strong><span class="desc">Free AI tools for game devs.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:118px"><svg viewBox="0 0 150 130" aria-hidden="true">
-                <path d="M114 80 l18 8 v32 l-18-8 z" fill="#87aa28"/>
-                <rect x="28" y="80" width="86" height="36" rx="3" fill="#c6de48"/>
-                <rect x="28" y="80" width="86" height="9" fill="#a8c634"/>
-                <rect x="28" y="96" width="86" height="7" fill="#daf08a"/>
-                <path d="M28 80 l16-10 h86 l-16 10 z" fill="#e9f99a"/>
-                <path d="M42 78 l10-6 h62 l-10 6 z" fill="#24300e"/>
-                <rect x="63" y="88" width="16" height="13" rx="2" fill="#e8ca6c"/>
-                <circle cx="71" cy="95" r="2.2" fill="#6d5016"/>
-                <g class="lid">
-                    <path d="M26 76 l16-14 h88 l-16 14 z" fill="#d6f06a"/>
-                    <path d="M114 76 l16-8 v9 l-16 9 z" fill="#9dbe32"/>
-                    <path d="M40 66 h68 v5 H40 z" fill="#f4ffc2"/>
-                </g>
-                <g class="sparks">
-                    <circle class="spark" cx="64" cy="70" r="4" fill="#f6d35c"/>
-                    <circle class="spark" cx="82" cy="62" r="2.6" fill="#fff6c4"/>
-                    <circle class="spark" cx="96" cy="72" r="3" fill="#f0c44a"/>
-                    <circle class="spark" cx="74" cy="52" r="1.8" fill="#fff"/>
-                </g>
-            </svg></span>
-            <span class="label">StarterLoot</span>
-        </a>
+                        </span>
+                        <span class="label">The Price of Kings</span>
+                    </button>
+                    <div class="caption" id="cap-kings">
+                        <strong>The Price of Kings</strong>
+                        <span class="desc">A game where every crown has a price.</span>
+                        <a class="visit" href="https://thepriceofkings.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit The Price of Kings">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="swap">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-loot">
+                        <span class="figurine">
+<picture class="shot rest has-alt">
+                            <source srcset="public/shelf/starterloot.webp" type="image/webp">
+                            <img src="public/shelf/starterloot.png" width="557" height="454" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="play" href="https://sumvid.app" target="_blank" rel="noopener noreferrer" aria-label="Sumvid. AI summaries of YouTube videos, in any language. Visit. Opens in a new tab.">
-            <span class="caption"><strong>Sumvid</strong><span class="desc">AI summaries of YouTube videos, in any language.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:104px"><svg viewBox="0 0 120 86" aria-hidden="true">
-                <rect x="14" y="12" width="92" height="62" rx="14" fill="#1a1a1a"/>
-                <path d="M14 26 a14 14 0 0 1 14-14 h64 a14 14 0 0 1 14 14 v8 H14 z" fill="#333" opacity=".45"/>
-                <path class="play" d="M50 32 l24 13 -24 13 z" fill="#fff"/>
-                <rect class="sumline" x="34" y="40" width="52" height="3.5" rx="1.5" fill="#fff" style="--d:.42s"/>
-                <rect class="sumline" x="42" y="48" width="30" height="3.5" rx="1.5" fill="#c8c8c8" style="--d:.56s"/>
-            </svg></span>
-            <span class="label">Sumvid</span>
-        </a>
+                        <picture class="shot alt">
+                            <source srcset="public/shelf/starterloot-open.webp" type="image/webp">
+                            <img src="public/shelf/starterloot-open.png" width="526" height="584" alt="" loading="lazy" decoding="async">
+                        </picture>
+                        </span>
+                        <span class="label">StarterLoot</span>
+                    </button>
+                    <div class="caption" id="cap-loot">
+                        <strong>StarterLoot</strong>
+                        <span class="desc">Free AI tools for game devs.</span>
+                        <a class="visit" href="https://starterloot.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit StarterLoot">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="pulse">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-sumvid">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/sumvid.webp" type="image/webp">
+                            <img src="public/shelf/sumvid.png" width="558" height="450" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="bloom" href="https://bloomer.news" target="_blank" rel="noopener noreferrer" aria-label="Bloomer.news. Positive AI news, every day. Visit. Opens in a new tab.">
-            <span class="caption"><strong>Bloomer.news</strong><span class="desc">Positive AI news, every day.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:96px"><svg viewBox="0 0 120 140" aria-hidden="true">
-                <path d="M60 100 C60 100 24 90 32 54 C38 32 60 42 60 66 Z" fill="#5c983c"/>
-                <path d="M60 100 C60 100 96 90 88 52 C82 30 60 42 60 66 Z" fill="#3c7630"/>
-                <path d="M60 102 C60 102 42 52 60 22 C78 52 60 102 60 102 Z" fill="#7cb856"/>
-                <path d="M60 98 C52 66 30 62 22 76 C36 80 48 88 60 98 Z" fill="#4a8636"/>
-                <path d="M60 98 C68 66 92 60 100 74 C86 80 72 88 60 98 Z" fill="#2e662c"/>
-                <g transform="translate(60 36)">
-                    <g class="bloom">
-                        <ellipse cx="0" cy="-14" rx="5" ry="11" fill="#f0c14e"/>
-                        <ellipse cx="12" cy="-6" rx="5" ry="11" transform="rotate(60)" fill="#e39b34"/>
-                        <ellipse cx="-12" cy="-6" rx="5" ry="11" transform="rotate(-60)" fill="#e39b34"/>
-                        <ellipse cx="8" cy="8" rx="4.5" ry="10" transform="rotate(130)" fill="#f0c14e"/>
-                        <ellipse cx="-8" cy="8" rx="4.5" ry="10" transform="rotate(-130)" fill="#f0c14e"/>
-                        <circle r="4.2" fill="#f8e7a4"/>
-                    </g>
-                </g>
-                <path d="M36 98 h48 l-7 30 H43 z" fill="#ddd4c6"/>
-                <ellipse cx="60" cy="98" rx="24" ry="7" fill="#cfc6b8"/>
-                <ellipse cx="60" cy="98" rx="14" ry="4" fill="#3c4a2e"/>
-                <path d="M40 104 h40 l-1 5 H41 z" fill="#f4efe8" opacity=".75"/>
-            </svg></span>
-            <span class="label">Bloomer.news</span>
-        </a>
+                        </span>
+                        <span class="label">Sumvid</span>
+                    </button>
+                    <div class="caption" id="cap-sumvid">
+                        <strong>Sumvid</strong>
+                        <span class="desc">AI summaries of YouTube videos, in any language.</span>
+                        <a class="visit" href="https://sumvid.app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit Sumvid">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="swap">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-bloomer">
+                        <span class="figurine">
+<picture class="shot rest has-alt">
+                            <source srcset="public/shelf/bloomer.webp" type="image/webp">
+                            <img src="public/shelf/bloomer.png" width="323" height="592" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="laptop" href="https://telep.io" target="_blank" rel="noopener noreferrer" aria-label="telep.io. Websites for small businesses in Northeast Ohio. Visit. Opens in a new tab.">
-            <span class="caption"><strong>telep.io</strong><span class="desc">Websites for small businesses in Northeast Ohio.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:118px"><svg viewBox="0 0 150 112" aria-hidden="true">
-                <path d="M44 14 h64 a3 3 0 0 1 3 3 v52 H41 V17 a3 3 0 0 1 3-3z" fill="#2c2c2c"/>
-                <rect x="46" y="18" width="60" height="46" fill="#0e0e0e"/>
-                <g class="site">
-                    <rect x="48" y="20" width="56" height="7" style="--d:.05s" fill="#d5dee8"/>
-                    <rect x="48" y="30" width="16" height="30" style="--d:.16s" fill="#c3ceda"/>
-                    <rect x="68" y="31" width="34" height="3" style="--d:.26s" fill="#9aadc0"/>
-                    <rect x="68" y="38" width="30" height="3" style="--d:.34s" fill="#b7c4d2"/>
-                    <rect x="68" y="45" width="32" height="3" style="--d:.42s" fill="#b7c4d2"/>
-                    <rect x="68" y="52" width="18" height="3" style="--d:.5s" fill="#b7c4d2"/>
-                </g>
-                <path d="M26 72 h100 l10 16 H16 z" fill="#d4d4d4"/>
-                <path d="M32 78 h88 v3 H32 z" fill="#b0b0b0"/>
-                <rect x="62" y="73" width="26" height="2.4" rx="1" fill="#9c9c9c"/>
-            </svg></span>
-            <span class="label">telep.io</span>
-        </a>
+                        <picture class="shot alt">
+                            <source srcset="public/shelf/bloomer-bloom.webp" type="image/webp">
+                            <img src="public/shelf/bloomer-bloom.png" width="311" height="591" alt="" loading="lazy" decoding="async">
+                        </picture>
+                        </span>
+                        <span class="label">Bloomer.news</span>
+                    </button>
+                    <div class="caption" id="cap-bloomer">
+                        <strong>Bloomer.news</strong>
+                        <span class="desc">Positive AI news, every day.</span>
+                        <a class="visit" href="https://bloomer.news" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit Bloomer.news">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="tilt">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-telep">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/telep.webp" type="image/webp">
+                            <img src="public/shelf/telep.png" width="597" height="486" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="paper" href="https://news.telep.io" target="_blank" rel="noopener noreferrer" aria-label="news.telep.io. One fact-checked news story a day. Visit. Opens in a new tab.">
-            <span class="caption"><strong>news.telep.io</strong><span class="desc">One fact-checked news story a day.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:104px"><svg viewBox="0 0 150 130" aria-hidden="true">
-                <g class="paper">
-                    <path d="M22 18 h70 v96 l-35 8 l-35-8 z" fill="#f7f4ee"/>
-                    <path d="M26 24 h62 v11 H26 z" fill="#1c1c1c"/>
-                    <path d="M30 42 h24 v22 H30 z" fill="#e3dcd0"/>
-                    <path d="M58 42 h28 v2.5 H58 z" fill="#d9d2c6"/>
-                    <path d="M58 48 h28 v2.5 H58 z" fill="#d9d2c6"/>
-                    <path d="M58 54 h18 v2.5 H58 z" fill="#d9d2c6"/>
-                    <path d="M30 70 h56 v2.5 H30 z" fill="#e7e0d4"/>
-                    <path d="M30 76 h56 v2.5 H30 z" fill="#e7e0d4"/>
-                    <g class="fold">
-                        <path d="M92 22 h40 v88 l-20 6 V22 z" fill="#fbf8f3"/>
-                        <path d="M92 22 v92" stroke="#e4ddd2" stroke-width="1"/>
-                        <g class="cols">
-                            <path d="M98 32 h28 v2.5 H98 z" fill="#d2cbc0"/>
-                            <path d="M98 38 h28 v2.5 H98 z" fill="#d2cbc0"/>
-                            <path d="M98 44 h20 v2.5 H98 z" fill="#d2cbc0"/>
-                            <path d="M98 54 h28 v2.5 H98 z" fill="#ddd6cb"/>
-                            <path d="M98 60 h28 v2.5 H98 z" fill="#ddd6cb"/>
-                            <path d="M98 66 h16 v2.5 H98 z" fill="#ddd6cb"/>
-                        </g>
-                    </g>
-                </g>
-            </svg></span>
-            <span class="label">news.telep.io</span>
-        </a>
+                        </span>
+                        <span class="label">telep.io</span>
+                    </button>
+                    <div class="caption" id="cap-telep">
+                        <strong>telep.io</strong>
+                        <span class="desc">Websites for small businesses in Northeast Ohio.</span>
+                        <a class="visit" href="https://telep.io" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit telep.io">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="rustle">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-news">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/news.webp" type="image/webp">
+                            <img src="public/shelf/news.png" width="588" height="377" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="tile" href="https://minesswept.com" target="_blank" rel="noopener noreferrer" aria-label="minesSwept. One shared minesweeper round, a thousand squares wide. Visit. Opens in a new tab.">
-            <span class="caption"><strong>minesSwept</strong><span class="desc">One shared minesweeper round, a thousand squares wide.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:74px"><span class="tile" aria-hidden="true"><span class="face front"></span><span class="face back"><span class="flag"></span></span></span></span>
-            <span class="label">minesSwept</span>
-        </a>
+                        </span>
+                        <span class="label">news.telep.io</span>
+                    </button>
+                    <div class="caption" id="cap-news">
+                        <strong>news.telep.io</strong>
+                        <span class="desc">One fact-checked news story a day.</span>
+                        <a class="visit" href="https://news.telep.io" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit news.telep.io">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="swap">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-mines">
+                        <span class="figurine">
+<picture class="shot rest has-alt">
+                            <source srcset="public/shelf/minesswept.webp" type="image/webp">
+                            <img src="public/shelf/minesswept.png" width="580" height="386" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="civic" href="https://openmedina.org" target="_blank" rel="noopener noreferrer" aria-label="OpenMedina. Open government for Medina County, Ohio. Visit. Opens in a new tab.">
-            <span class="caption"><strong>OpenMedina</strong><span class="desc">Open government for Medina County, Ohio.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:112px"><svg viewBox="0 0 140 130" aria-hidden="true">
-                <path d="M16 108 h108 v8 H16 z" fill="#cbbfae"/>
-                <path d="M24 100 h92 v8 H24 z" fill="#ddd2c1"/>
-                <path d="M32 58 L70 30 L108 58 Z" fill="#f3e9da"/>
-                <path d="M70 34 L104 58 H36 Z" fill="#e7dccb"/>
-                <rect x="30" y="58" width="80" height="8" fill="#d9cebd"/>
-                <g fill="#f4ece1">
-                    <rect x="36" y="68" width="10" height="32"/>
-                    <rect x="54" y="68" width="10" height="32"/>
-                    <rect x="72" y="68" width="10" height="32"/>
-                    <rect x="90" y="68" width="10" height="32"/>
-                </g>
-                <g fill="#cfc3b2">
-                    <rect x="46" y="70" width="8" height="30"/>
-                    <rect x="64" y="70" width="8" height="30"/>
-                    <rect x="82" y="70" width="8" height="30"/>
-                </g>
-                <g class="pin">
-                    <path d="M70 8 c-8 0-14 6-14 13.5 0 10 14 22 14 22 s14-12 14-22 c0-7.5-6-13.5-14-13.5z" fill="#c4554a"/>
-                    <circle cx="70" cy="21" r="4.5" fill="#f6e8e4"/>
-                </g>
-            </svg></span>
-            <span class="label">OpenMedina</span>
-        </a>
+                        <picture class="shot alt">
+                            <source srcset="public/shelf/minesswept-flag.webp" type="image/webp">
+                            <img src="public/shelf/minesswept-flag.png" width="505" height="585" alt="" loading="lazy" decoding="async">
+                        </picture>
+                        </span>
+                        <span class="label">minesSwept</span>
+                    </button>
+                    <div class="caption" id="cap-mines">
+                        <strong>minesSwept</strong>
+                        <span class="desc">One shared minesweeper round, a thousand squares wide.</span>
+                        <a class="visit" href="https://minesswept.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit minesSwept">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="rise">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-medina">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/openmedina.webp" type="image/webp">
+                            <img src="public/shelf/openmedina.png" width="600" height="486" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="quote" href="https://publaish.com" target="_blank" rel="noopener noreferrer" aria-label="Publaish. See if AI answers mention your business. Visit. Opens in a new tab.">
-            <span class="caption"><strong>Publaish</strong><span class="desc">See if AI answers mention your business.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:96px"><svg viewBox="0 0 120 110" aria-hidden="true">
-                <path d="M18 24 h78 a12 12 0 0 1 12 12 v34 a12 12 0 0 1-12 12 H52 l-16 18 v-18 H18 a12 12 0 0 1-12-12 V36 a12 12 0 0 1 12-12z" fill="#fbfbfb" stroke="#e0e0dc"/>
-                <circle cx="36" cy="50" r="3.2" fill="#1c1c1c"/>
-                <circle cx="48" cy="50" r="3.2" fill="#1c1c1c"/>
-                <circle cx="60" cy="50" r="3.2" fill="#1c1c1c"/>
-                <circle class="mention" cx="86" cy="46" r="5" fill="#1c1c1c"/>
-                <g class="ping">
-                    <circle cx="86" cy="46" r="8" fill="none" stroke="#1c1c1c" stroke-width="1.4"/>
-                    <circle cx="86" cy="46" r="8" fill="none" stroke="#1c1c1c" stroke-width="1.4"/>
-                </g>
-            </svg></span>
-            <span class="label">Publaish</span>
-        </a>
+                        </span>
+                        <span class="label">OpenMedina</span>
+                    </button>
+                    <div class="caption" id="cap-medina">
+                        <strong>OpenMedina</strong>
+                        <span class="desc">Open government for Medina County, Ohio.</span>
+                        <a class="visit" href="https://openmedina.org" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit OpenMedina">Visit</a>
+                    </div>
+                </div>
+                </div>
+                <picture class="plank">
+                    <source srcset="public/shelf/shelf.webp" type="image/webp">
+                    <img src="public/shelf/shelf.png" width="2400" height="420" alt="" loading="lazy" decoding="async">
+                </picture>
+            </div>
+        </div>
+        <div class="band" data-per="6">
+            <div class="shelf">
+                <div class="items">
+                <div class="piece" data-motion="bounce">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-publaish">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/publaish.webp" type="image/webp">
+                            <img src="public/shelf/publaish.png" width="563" height="526" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="tools" href="https://telep.tools" target="_blank" rel="noopener noreferrer" aria-label="telep.tools. Every tool he builds, on one floor. Visit. Opens in a new tab.">
-            <span class="caption"><strong>telep.tools</strong><span class="desc">Every tool he builds, on one floor.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:108px"><svg viewBox="0 0 130 110" aria-hidden="true">
-                <path d="M24 58 h84 v38 H24 z" fill="#34383d"/>
-                <path d="M24 86 h84 v10 H24 z" fill="#2a2e32"/>
-                <g class="tool">
-                    <path d="M46 78 h22 v4 H46 z" fill="#d5d8dc"/>
-                    <path d="M64 74 h8 v12 h-8 z" fill="#c5c8cc"/>
-                    <circle cx="50" cy="80" r="6" fill="none" stroke="#d5d8dc" stroke-width="3"/>
-                </g>
-                <g class="lid2">
-                    <path d="M22 46 h88 v16 H22 z" fill="#454b52"/>
-                    <path d="M22 46 h88 v5 H22 z" fill="#5c636b"/>
-                    <path d="M52 34 h26 v14 H52 z" fill="none" stroke="#5c636b" stroke-width="5"/>
-                </g>
-                <rect x="58" y="62" width="16" height="5" rx="1" fill="#d4b06a"/>
-            </svg></span>
-            <span class="label">telep.tools</span>
-        </a>
+                        </span>
+                        <span class="label">Publaish</span>
+                    </button>
+                    <div class="caption" id="cap-publaish">
+                        <strong>Publaish</strong>
+                        <span class="desc">See if AI answers mention your business.</span>
+                        <a class="visit" href="https://publaish.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit Publaish">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="stamp">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-tariff">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/tariff.webp" type="image/webp">
+                            <img src="public/shelf/tariff.png" width="338" height="591" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="stamp" href="https://tariffrefundready.com" target="_blank" rel="noopener noreferrer" aria-label="Tariff Refund Finder. A plain English guide to tariff refunds. Visit. Opens in a new tab.">
-            <span class="caption"><strong>Tariff Refund Finder</strong><span class="desc">A plain English guide to tariff refunds.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:74px"><svg viewBox="0 0 100 124" aria-hidden="true">
-                <path d="M22 12 h44 l16 16 v82 H22 z" fill="#f7f4ee"/>
-                <path d="M66 12 v16 h16" fill="#e7e1d4"/>
-                <path d="M30 40 h40 v3 H30 z" fill="#e0dbd0"/>
-                <path d="M30 48 h40 v3 H30 z" fill="#e0dbd0"/>
-                <path d="M30 56 h28 v3 H30 z" fill="#e0dbd0"/>
-                <g class="stamp">
-                    <circle cx="58" cy="86" r="15" fill="none" stroke="#2f7d48" stroke-width="2"/>
-                    <path d="M50 86 l6 6 12-14" fill="none" stroke="#2f7d48" stroke-width="2.2"/>
-                </g>
-            </svg></span>
-            <span class="label">Tariff Refund Finder</span>
-        </a>
+                        </span>
+                        <span class="label">Tariff Refund Finder</span>
+                    </button>
+                    <div class="caption" id="cap-tariff">
+                        <strong>Tariff Refund Finder</strong>
+                        <span class="desc">A plain English guide to tariff refunds.</span>
+                        <a class="visit" href="https://tariffrefundready.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit Tariff Refund Finder">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="swing">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-shop">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/shopready.webp" type="image/webp">
+                            <img src="public/shelf/shopready.png" width="355" height="590" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="bag" href="https://agenticcommercecheck.com" target="_blank" rel="noopener noreferrer" aria-label="ShopReady. Check whether AI shopping can read your products. Visit. Opens in a new tab.">
-            <span class="caption"><strong>ShopReady</strong><span class="desc">Check whether AI shopping can read your products.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:84px"><svg viewBox="0 0 120 120" aria-hidden="true">
-                <path d="M28 50 h64 l-8 56 H36 z" fill="#f3eee6"/>
-                <path d="M34 50 h52 l-6 56 H40 z" fill="#fbf8f4"/>
-                <path class="handle" d="M44 50 C44 28 76 28 76 50" fill="none" stroke="#222" stroke-width="3.2"/>
-                <g class="check">
-                    <circle cx="86" cy="86" r="13" fill="#2f7d48"/>
-                    <path d="M79 86 l5 5 10-11" fill="none" stroke="#fff" stroke-width="2.4"/>
-                </g>
-            </svg></span>
-            <span class="label">ShopReady</span>
-        </a>
+                        </span>
+                        <span class="label">ShopReady</span>
+                    </button>
+                    <div class="caption" id="cap-shop">
+                        <strong>ShopReady</strong>
+                        <span class="desc">Check whether AI shopping can read your products.</span>
+                        <a class="visit" href="https://agenticcommercecheck.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit ShopReady">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="tip">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-laws">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/aichatbotlaws.webp" type="image/webp">
+                            <img src="public/shelf/aichatbotlaws.png" width="489" height="584" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="scales" href="https://aichatbotlaws.com" target="_blank" rel="noopener noreferrer" aria-label="AI Chatbot Laws. AI chatbot safety laws, state by state. Visit. Opens in a new tab.">
-            <span class="caption"><strong>AI Chatbot Laws</strong><span class="desc">AI chatbot safety laws, state by state.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:108px"><svg viewBox="0 0 140 120" aria-hidden="true">
-                <rect x="66" y="28" width="8" height="62" rx="1" fill="#d4b06a"/>
-                <rect x="50" y="88" width="40" height="8" rx="1" fill="#c49a52"/>
-                <circle cx="70" cy="22" r="7" fill="#e6c98a"/>
-                <g class="beam">
-                    <path d="M18 40 h104" stroke="#d4b06a" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M22 40 l-8 24 h26 l-8-24" fill="none" stroke="#e2c07a" stroke-width="2"/>
-                    <path d="M112 40 l-8 24 h26 l-8-24" fill="none" stroke="#e2c07a" stroke-width="2"/>
-                    <path d="M14 64 h26" stroke="#c9a25e" stroke-width="2"/>
-                    <path d="M104 64 h26" stroke="#c9a25e" stroke-width="2"/>
-                </g>
-            </svg></span>
-            <span class="label">AI Chatbot Laws</span>
-        </a>
+                        </span>
+                        <span class="label">AI Chatbot Laws</span>
+                    </button>
+                    <div class="caption" id="cap-laws">
+                        <strong>AI Chatbot Laws</strong>
+                        <span class="desc">AI chatbot safety laws, state by state.</span>
+                        <a class="visit" href="https://aichatbotlaws.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit AI Chatbot Laws">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="bob">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-data">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/easydq.webp" type="image/webp">
+                            <img src="public/shelf/easydq.png" width="465" height="588" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="data" href="https://easydataquality.com" target="_blank" rel="noopener noreferrer" aria-label="Easy Data Quality. Connect Postgres and see data quality issues. Visit. Opens in a new tab.">
-            <span class="caption"><strong>Easy Data Quality</strong><span class="desc">Connect Postgres and see data quality issues.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:88px"><svg viewBox="0 0 120 120" aria-hidden="true">
-                <path d="M24 34 v44 c0 8 16 14 36 14 s36-6 36-14 V34" fill="#c5d0dc"/>
-                <path d="M24 34 v14 c0 8 16 14 36 14 s36-6 36-14 V34 c0 8-16 14-36 14 S24 42 24 34 z" fill="#d7e1ea"/>
-                <ellipse cx="60" cy="34" rx="36" ry="12" fill="#f4f8fb"/>
-                <ellipse cx="60" cy="34" rx="16" ry="5" fill="#c5d2de"/>
-                <path class="scan" d="M28 40 h64" stroke="#6ea37a" stroke-width="2"/>
-                <g class="ok">
-                    <circle cx="90" cy="92" r="13" fill="#3d9a62"/>
-                    <path d="M83 92 l5 5 10-11" fill="none" stroke="#fff" stroke-width="2.4"/>
-                </g>
-            </svg></span>
-            <span class="label">Easy Data Quality</span>
-        </a>
+                        </span>
+                        <span class="label">Easy Data Quality</span>
+                    </button>
+                    <div class="caption" id="cap-data">
+                        <strong>Easy Data Quality</strong>
+                        <span class="desc">Connect Postgres and see data quality issues.</span>
+                        <a class="visit" href="https://easydataquality.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit Easy Data Quality">Visit</a>
+                    </div>
+                </div>
+                <div class="piece" data-motion="fly">
+                    <button type="button" class="hit" aria-expanded="false" aria-describedby="cap-plane">
+                        <span class="figurine">
+<picture class="shot rest">
+                            <source srcset="public/shelf/refundrules.webp" type="image/webp">
+                            <img src="public/shelf/refundrules.png" width="600" height="465" alt="" loading="lazy" decoding="async">
+                        </picture>
 
-        <a class="piece" data-obj="plane" href="https://publaish.com/refunds" target="_blank" rel="noopener noreferrer" aria-label="RefundRules. Check whether a US airline owes you a refund. Visit. Opens in a new tab.">
-            <span class="caption"><strong>RefundRules</strong><span class="desc">Check whether a US airline owes you a refund.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:120px"><svg viewBox="0 0 150 90" aria-hidden="true">
-                <path class="trail" d="M8 50 h22" stroke="#c5cbd1" stroke-width="2" stroke-linecap="round"/>
-                <g class="plane">
-                    <path d="M18 50 h40 l18-22 h12 l-10 22 h28 l12-8 h8 l-6 12 6 12 h-8 l-12-8 H78 l10 22 H76 L58 54 H18 z" fill="#e7ebef"/>
-                    <path d="M22 50 h34 l16-18 h6 L68 50 h24 l10-6 h5 l-4 6 4 6 h-5 l-10-6 H68 l8 16 h-6 L56 52 H22 z" fill="#f7f8fa"/>
-                </g>
-            </svg></span>
-            <span class="label">RefundRules</span>
-        </a>
-
-        <a class="piece" data-obj="plate" href="https://watshallieat.com" target="_blank" rel="noopener noreferrer" aria-label="Wat Shall I Eat. Tap once for a random restaurant near you. Visit. Opens in a new tab.">
-            <span class="caption"><strong>Wat Shall I Eat</strong><span class="desc">Tap once for a random restaurant near you.</span><span class="visit">Visit</span></span>
-            <span class="figurine" style="--w:112px"><svg viewBox="0 0 140 100" aria-hidden="true">
-                <ellipse cx="62" cy="74" rx="42" ry="13" fill="#e3e3e3"/>
-                <ellipse cx="62" cy="72" rx="42" ry="13" fill="#fbfbfb"/>
-                <ellipse cx="62" cy="72" rx="26" ry="8" fill="#f1f1f1"/>
-                <g class="food">
-                    <ellipse cx="62" cy="68" rx="16" ry="6" fill="#e7b15a"/>
-                    <circle cx="54" cy="66" r="4.5" fill="#d4654a"/>
-                    <circle cx="68" cy="65" r="3.6" fill="#6a9a44"/>
-                </g>
-                <g class="cloche">
-                    <path d="M28 70 h68" stroke="#cfcfcf" stroke-width="3"/>
-                    <path d="M34 70 C34 42 90 42 90 70" fill="#f5f5f5" stroke="#e1e1e1"/>
-                    <circle cx="62" cy="42" r="3.2" fill="#c8c8c8"/>
-                </g>
-                <g fill="none" stroke="#c0c0c0" stroke-width="2">
-                    <path d="M112 28 v42"/>
-                    <path d="M106 28 v12 M112 28 v12 M118 28 v12"/>
-                    <path d="M106 40 h12"/>
-                </g>
-            </svg></span>
-            <span class="label">Wat Shall I Eat</span>
-        </a>
+                        </span>
+                        <span class="label">RefundRules</span>
+                    </button>
+                    <div class="caption" id="cap-plane">
+                        <strong>RefundRules</strong>
+                        <span class="desc">Check whether a US airline owes you a refund.</span>
+                        <a class="visit" href="https://publaish.com/refunds" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Visit RefundRules">Visit</a>
+                    </div>
+                </div>
+                </div>
+                <picture class="plank">
+                    <source srcset="public/shelf/shelf.webp" type="image/webp">
+                    <img src="public/shelf/shelf.png" width="2400" height="420" alt="" loading="lazy" decoding="async">
+                </picture>
+            </div>
+        </div>
     </nav>
     <script src="js/shelf.js"></script>
 
@@ -480,7 +438,6 @@
             <a href="https://starterloot.com/">StarterLoot, free AI tools for game devs</a> ·
             <a href="https://publaish.com/">Publaish, AI search visibility tracker</a> ·
             <a href="https://openmedina.org/">OpenMedina, open government for Medina County</a> ·
-            <a href="https://letstalkstatistics.com/">Let's Talk Statistics, official figures with sources</a> ·
             <a href="https://minesswept.com/">minesSwept, shared giant minesweeper</a> ·
             <a href="https://memes.telep.io/">telep.io memes</a> ·
             <a href="https://white.telep.io/">white.telep.io, filming light and camera test</a> ·
