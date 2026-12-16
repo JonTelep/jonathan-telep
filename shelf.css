@@ -114,10 +114,20 @@ a { color: inherit; }
 .links a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
 .shelves {
-    margin-top: 112px;
+    margin-top: 156px;
 }
 
 .band { margin: 0 0 8px; }
+
+.shelf-note {
+    margin: 28px 0 10px;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: normal;
+}
 
 .shelf { position: relative; }
 
@@ -291,6 +301,21 @@ html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .caption {
         transform: translateX(calc(-50% + var(--nudge, 0px))) translateY(0);
     }
 
+.caption.is-below {
+    bottom: auto;
+    top: calc(var(--obj) + 4px);
+    transform: translateX(calc(-50% + var(--nudge, 0px))) translateY(-6px);
+}
+
+html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .caption.is-below {
+    transform: translateX(calc(-50% + var(--nudge, 0px))) translateY(0);
+}
+
+.caption.is-below::after {
+    top: auto;
+    bottom: 100%;
+}
+
 .caption strong {
     display: block;
     font-size: 13px;
@@ -415,6 +440,56 @@ html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .caption {
     html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="fly"] .shot img {
         animation: fly 0.65s ease forwards;
     }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="snip"] .shot img {
+        animation: snip 0.55s ease;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="flicker"] .shot img {
+        animation: flicker 0.7s linear;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="braces"] .shot img {
+        animation: braces 0.7s ease;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="jot"] .shot img {
+        animation: jot 0.55s ease;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="liftoff"] .shot img {
+        animation: liftoff 0.7s ease;
+        transform-origin: center bottom;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="search"] .shot img {
+        animation: search 0.8s ease;
+        transform-origin: 78% 70%;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="lean"] .shot img {
+        animation: lean 0.7s ease;
+        transform-origin: center bottom;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="sway"] .shot img {
+        animation: sway 0.8s ease;
+        transform-origin: center bottom;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="ding"] .shot img {
+        animation: ding 0.7s ease;
+        transform-origin: 50% 14%;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="strum"] .shot img {
+        animation: strum 0.6s ease;
+        transform-origin: center bottom;
+    }
+
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="roll"] .shot img {
+        animation: roll 0.7s ease;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -431,6 +506,17 @@ html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .caption {
     .piece.is-touching[data-motion="tip"] .shot img { animation: tip 0.25s ease; }
     .piece.is-touching[data-motion="bob"] .shot img { animation: bob 0.25s ease; }
     .piece.is-touching[data-motion="fly"] .shot img { animation: fly 0.25s ease; }
+    .piece.is-touching[data-motion="snip"] .shot img { animation: snip 0.25s ease; }
+    .piece.is-touching[data-motion="flicker"] .shot img { animation: flicker 0.25s linear; }
+    .piece.is-touching[data-motion="braces"] .shot img { animation: braces 0.25s ease; }
+    .piece.is-touching[data-motion="jot"] .shot img { animation: jot 0.25s ease; }
+    .piece.is-touching[data-motion="liftoff"] .shot img { animation: liftoff 0.25s ease; transform-origin: center bottom; }
+    .piece.is-touching[data-motion="search"] .shot img { animation: search 0.25s ease; transform-origin: 78% 70%; }
+    .piece.is-touching[data-motion="lean"] .shot img { animation: lean 0.25s ease; transform-origin: center bottom; }
+    .piece.is-touching[data-motion="sway"] .shot img { animation: sway 0.25s ease; transform-origin: center bottom; }
+    .piece.is-touching[data-motion="ding"] .shot img { animation: ding 0.25s ease; transform-origin: 50% 14%; }
+    .piece.is-touching[data-motion="strum"] .shot img { animation: strum 0.25s ease; transform-origin: center bottom; }
+    .piece.is-touching[data-motion="roll"] .shot img { animation: roll 0.25s ease; }
 }
 
 @keyframes wiggle {
@@ -507,6 +593,82 @@ html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .caption {
     100% { transform: translate(16px, -14px) rotate(-10deg); }
 }
 
+@keyframes snip {
+    0%, 100% { transform: rotate(0deg); }
+    28% { transform: rotate(-9deg) scale(0.98); }
+    52% { transform: rotate(6deg); }
+    74% { transform: rotate(-3deg); }
+}
+
+@keyframes flicker {
+    0%, 100% { filter: drop-shadow(0 22px 12px rgba(40, 32, 24, 0.22)) brightness(1); }
+    8% { filter: drop-shadow(0 22px 12px rgba(40, 32, 24, 0.22)) brightness(1.45); }
+    14% { filter: drop-shadow(0 22px 12px rgba(40, 32, 24, 0.22)) brightness(0.45); }
+    22% { filter: drop-shadow(0 22px 12px rgba(40, 32, 24, 0.22)) brightness(1.2); }
+    32% { filter: drop-shadow(0 22px 12px rgba(40, 32, 24, 0.22)) brightness(0.7); }
+    42% { filter: drop-shadow(0 22px 12px rgba(40, 32, 24, 0.22)) brightness(1); }
+    78% { filter: drop-shadow(0 22px 12px rgba(40, 32, 24, 0.22)) brightness(0.82); }
+}
+
+@keyframes braces {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(1.14); }
+}
+
+@keyframes jot {
+    0% { transform: rotate(-7deg) translateY(-8px); }
+    60% { transform: rotate(1deg) translateY(0); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes liftoff {
+    0%, 100% { transform: translateY(0); }
+    55% { transform: translateY(-16px); }
+}
+
+@keyframes search {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    40% { transform: translate(12px, -4px) rotate(9deg); }
+    72% { transform: translate(-10px, 3px) rotate(-7deg); }
+}
+
+@keyframes lean {
+    0%, 100% { transform: rotate(0deg); }
+    45% { transform: rotate(-4deg); }
+    75% { transform: rotate(2deg); }
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(0deg); }
+    35% { transform: rotate(-6deg); }
+    70% { transform: rotate(5deg); }
+}
+
+@keyframes ding {
+    0%, 100% { transform: rotate(0deg); }
+    12% { transform: rotate(-14deg); }
+    28% { transform: rotate(11deg); }
+    44% { transform: rotate(-7deg); }
+    62% { transform: rotate(4deg); }
+    78% { transform: rotate(-2deg); }
+}
+
+@keyframes strum {
+    0%, 100% { transform: rotate(0deg); }
+    16% { transform: rotate(-4deg); }
+    32% { transform: rotate(4deg); }
+    48% { transform: rotate(-3deg); }
+    64% { transform: rotate(2deg); }
+    80% { transform: rotate(-1deg); }
+}
+
+@keyframes roll {
+    0% { transform: rotate(0deg) translateY(0); }
+    30% { transform: rotate(-24deg) translateY(-8px); }
+    62% { transform: rotate(18deg) translateY(-2px); }
+    100% { transform: rotate(0deg) translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .figurine,
     .shot,
@@ -534,6 +696,7 @@ html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .caption {
     .top { padding: 22px 18px 0; }
     .shelves { margin-top: 48px; }
     .label { font-size: 12px; padding-top: 14px; }
+    .shelf-note { font-size: 12px; margin-top: 20px; }
 }
 
 @media (max-width: 420px) {

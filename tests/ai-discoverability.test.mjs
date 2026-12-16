@@ -145,6 +145,18 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
     'https://aichatbotlaws.com',
     'https://easydataquality.com',
     'https://publaish.com/refunds',
+    'https://github.com/JonTelep/jclip',
+    'https://github.com/JonTelep/unplayer',
+    'https://github.com/JonTelep/jsonify',
+    'https://github.com/JonTelep/csvify',
+    'https://github.com/Telep-IO/seploy',
+    'https://github.com/JonTelep/claude-code-visualizer',
+    'https://github.com/JonTelep/local-library',
+    'https://github.com/Telep-IO/obsidian-claude-context-syncer',
+    'https://github.com/JonTelep/visualize-postgres',
+    'https://github.com/Telep-IO/oposse',
+    'https://github.com/Telep-IO/omusey',
+    'https://github.com/Telep-IO/odotsy',
   ]);
   assert.ok(html.includes('>Visit</'));
   const objects = [...html.matchAll(/<a class="object" href="([^"]+)" target="_blank" rel="noopener noreferrer" aria-label="Visit ([^"]+)"/g)];

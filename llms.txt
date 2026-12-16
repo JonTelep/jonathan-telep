@@ -48,6 +48,21 @@ Work with him via [jonathantelep.com/request](https://jonathantelep.com/request)
 - [skills](https://github.com/JonTelep/skills): agent skills that make Claude better at specific jobs (live)
 - [omusey](https://github.com/Telep-IO/omusey): open source Omarchy plugin that puts Muse chat in the bar (live)
 
+## Tools and Omarchy plugins
+
+- [jclip](https://github.com/JonTelep/jclip): Clip a section of a YouTube or X video to mp4 or mp3 in one command.
+- [unplayer](https://github.com/JonTelep/unplayer): Watch any web video stream in mpv, with no ads, popups or browser.
+- [jsonify](https://github.com/JonTelep/jsonify): A minimal, private JSON beautifier with a collapsible tree view that runs entirely in your browser.
+- [csvify](https://github.com/JonTelep/csvify): Drop in a CSV file and see its contents right away as an easy to read table.
+- [seploy](https://github.com/Telep-IO/seploy): A simple deploy tool that builds a Dockerized app from a GitHub repo on your VPS and serves it with automatic HTTPS.
+- [Claude Code Visualizer](https://github.com/JonTelep/claude-code-visualizer): A live dashboard in your browser that shows what your Claude Code sessions are doing right now.
+- [Local Library](https://github.com/JonTelep/local-library): Ask questions from any device on your network and get answers from an offline copy of Wikipedia, written by a local AI model.
+- [Claude Context Syncer](https://github.com/Telep-IO/obsidian-claude-context-syncer): An Obsidian plugin that saves your Claude Code conversations into your vault as readable Markdown so they sync across devices.
+- [Visualize Postgres](https://github.com/JonTelep/visualize-postgres): Paste PostgreSQL schema SQL and instantly get an interactive diagram of your tables and how they relate.
+- [Oposse](https://github.com/Telep-IO/oposse): An Omarchy plugin that puts all your personal assistants, Muse, ChatGPT Dots and Grok Bot, behind one icon in the bar.
+- [Omusey](https://github.com/Telep-IO/omusey): An Omarchy plugin that drops your Meta Muse chat down from the bar with one click.
+- [Odotsy](https://github.com/Telep-IO/odotsy): An Omarchy plugin that drops your ChatGPT Dots chat down from the bar with one click.
+
 ## Services / sites for others
 
 - [Alpha11 Veterans](https://alpha11veterans.org): manages IT for a veteran service organization helping thousands of local veterans
