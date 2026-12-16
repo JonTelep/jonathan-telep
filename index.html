@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>jon telep — software engineer, cleveland</title>
+    <title>Jonathan Telep</title>
     <!-- social-preview:start -->
-    <meta name="description" content="The universe is possible. Explore software, independent projects, and useful tools built by Jonathan Telep in Cleveland, Ohio.">
+    <meta name="description" content="I make things for the internet. Games, news, and tools built by Jonathan Telep.">
     <link rel="canonical" href="https://jonathantelep.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Jonathan Telep">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="Jonathan Telep — Software engineer &amp; builder">
-    <meta property="og:description" content="The universe is possible. Explore software, independent projects, and useful tools built by Jonathan Telep in Cleveland, Ohio.">
+    <meta property="og:title" content="Jonathan Telep">
+    <meta property="og:description" content="I make things for the internet. Games, news, and tools built by Jonathan Telep.">
     <meta property="og:url" content="https://jonathantelep.com/">
     <meta property="og:image" content="https://jonathantelep.com/public/social/home-v1.png">
     <meta property="og:image:secure_url" content="https://jonathantelep.com/public/social/home-v1.png">
@@ -21,19 +21,17 @@
     <meta property="og:image:alt" content="JONATHAN TELEP / SOFTWARE ENGINEER: the universe is possible.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@telep_io">
-    <meta name="twitter:title" content="Jonathan Telep — Software engineer &amp; builder">
-    <meta name="twitter:description" content="The universe is possible. Explore software, independent projects, and useful tools built by Jonathan Telep in Cleveland, Ohio.">
+    <meta name="twitter:title" content="Jonathan Telep">
+    <meta name="twitter:description" content="I make things for the internet. Games, news, and tools built by Jonathan Telep.">
     <meta name="twitter:image" content="https://jonathantelep.com/public/social/home-v1.png">
     <meta name="twitter:image:alt" content="JONATHAN TELEP / SOFTWARE ENGINEER: the universe is possible.">
     <!-- social-preview:end -->
-    <meta name="keywords" content="Jonathan Telep, software engineer, Cleveland, Ohio, Telep IO, BarkMarks, sumvid, telep.tools, minesSwept, web developer, API developer">
     <meta name="author" content="Jonathan Telep">
     <link rel="describedby" href="https://jonathantelep.com/llms.txt" type="text/plain">
     <link rel="alternate" type="text/markdown" href="https://jonathantelep.com/about.md" title="Plain-text profile">
     <link rel="alternate" type="text/markdown" href="https://jonathantelep.com/resume.md" title="Resume">
     <link rel="alternate" type="text/plain" href="https://jonathantelep.com/llms-full.txt" title="Full hireable profile">
-
-    <!-- JSON-LD Structured Data -->
+    <link rel="preload" as="image" href="public/jon.png">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -44,7 +42,7 @@
           "name": "Jonathan Telep",
           "alternateName": ["Jon Telep", "jon telep"],
           "jobTitle": "Senior Software Engineer",
-          "description": "Senior Software Engineer at Red Hat in Cleveland, Ohio. Founder of Telep IO, a solo side studio. Builds and ships independent products including minesSwept, BarkMarks, sumvid, telep.tools, Easy Data Quality, seploy, omusey, and agent skills.",
+          "description": "Jonathan Telep makes things for the internet from Cleveland, Ohio. Senior software engineer and founder of Telep IO. Builds games, news, and tools including dedi.run, The Price of Kings, StarterLoot, Sumvid, Bloomer.news, minesSwept, and OpenMedina.",
           "url": "https://jonathantelep.com",
           "image": "https://jonathantelep.com/public/jon.png",
           "worksFor": { "@id": "https://www.redhat.com/#organization" },
@@ -123,567 +121,371 @@
     </script>
     <link rel="icon" type="image/png" href="public/grapevine.png" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" href="public/grapevine-white.png" media="(prefers-color-scheme: dark)">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="landing.css?v=8">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="shelf.css">
 </head>
 <body>
-    <!-- deep space + the sun (fixed, driven by scroll) -->
-    <div id="space" aria-hidden="true"></div>
-    <div id="sun" aria-hidden="true">
-        <div class="corona"></div>
-        <div class="core"></div>
-    </div>
-
-    <a class="skip" href="#hello">skip to content</a>
-
-    <!-- ================= sidebar ================= -->
-    <aside id="side">
-        <a class="brand" href="/">jon telep</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="side-menu" aria-label="toggle menu"><b><i></i><i></i><i></i></b><span>menu</span></button>
-
-        <dl class="meta">
-            <div><dt>build:</dt><dd>v1</dd></div>
-            <div><dt>focus:</dt><dd><a href="https://telep.tools" target="_blank" rel="noopener">telep.tools</a></dd></div>
-            <div><dt>latest:</dt><dd><a href="https://bark.telep.io" target="_blank" rel="noopener">barkmarks</a></dd></div>
-            <div><dt>base:</dt><dd>cleveland, oh</dd></div>
-            <div><dt>clock:</dt><dd id="clock">--:--:--</dd></div>
-            <div><dt>sun:</dt><dd id="au">0.00 au</dd></div>
-        </dl>
-
-        <nav id="side-menu" class="sidenav" aria-label="sections">
-            <a href="#hello"><span>01</span>hello</a>
-            <a href="#sun-section"><span>02</span>the sun</a>
-            <a href="#build"><span>03</span>what i build</a>
-            <a href="#projects"><span>04</span>projects</a>
-            <a href="#systems"><span>05</span>systems</a>
-            <a href="#contact"><span>06</span>contact</a>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <header class="top">
+        <div class="who">
+            <img class="portrait" src="public/jon.png" width="343" height="343" alt="Portrait of Jonathan Telep">
+            <div>
+                <h1 class="name">Jonathan Telep</h1>
+                <p class="tagline">I make things for the internet.</p>
+            </div>
+        </div>
+        <nav class="links" aria-label="Elsewhere">
+            <a href="https://x.com/telep_io" target="_blank" rel="noopener noreferrer">X @telep_io</a>
+            <a href="https://github.com/JonTelep" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
+    </header>
 
-        <div class="signals" aria-label="live signals">
-            <p class="sig-head">signals <i class="live"></i></p>
-            <div class="sig"><span>cle wx</span><b data-tick="weather">…</b></div>
-            <div class="sig"><span>30y rate</span><b data-tick="mrate">…</b></div>
-            <div class="sig"><span>launch</span><b data-tick="space">…</b></div>
-        </div>
+    <nav class="shelves" id="projects" aria-label="Projects">
+        <a class="piece" data-obj="controller" href="https://dedi.run" target="_blank" rel="noopener noreferrer" aria-label="dedi.run. Launch any game instantly. Visit. Opens in a new tab.">
+            <span class="caption"><strong>dedi.run</strong><span class="desc">Launch any game instantly.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:124px"><svg viewBox="0 0 160 108" aria-hidden="true">
+                <path fill="#242424" d="M49 32h62c12 0 22 5 29 15 9 14 13 36 2 48-8 9-18 6-23-5-4-10-8-15-18-15H59c-10 0-14 5-18 15-5 11-15 14-23 5-11-12-7-34 2-48 7-10 17-15 29-15z"/>
+                <path fill="#3a3a3a" opacity=".55" d="M52 36h56c9 0 16 3 21 10-8 3-22 5-49 5-20 0-36-1-48-6 4-6 12-9 20-9z"/>
+                <path fill="#141414" d="M40 52h8v-7h7v7h8v7h-8v8h-7v-8h-8z"/>
+                <circle cx="118" cy="46" r="4.2" fill="#3dba7a"/>
+                <circle cx="128" cy="56" r="4.2" fill="#e15b5b"/>
+                <circle cx="118" cy="66" r="4.2" fill="#4d8dff"/>
+                <circle cx="108" cy="56" r="4.2" fill="#e6c14a"/>
+                <ellipse cx="72" cy="70" rx="8" ry="5.5" fill="#111"/>
+                <ellipse cx="72" cy="68.4" rx="5" ry="3.2" fill="#555"/>
+                <ellipse cx="94" cy="60" rx="8" ry="5.5" fill="#111"/>
+                <ellipse cx="94" cy="58.4" rx="5" ry="3.2" fill="#555"/>
+                <rect class="screen" x="70" y="40" width="28" height="14" rx="2" fill="#0c0c0c"/>
+                <circle class="led" cx="78" cy="47" r="1.7" fill="#1a2e22"/>
+                <g class="blip">
+                    <circle cx="84" cy="47" r="1.15" fill="#143222"/>
+                    <circle cx="88.5" cy="47" r="1.15" fill="#143222"/>
+                    <circle cx="93" cy="47" r="1.15" fill="#143222"/>
+                </g>
+            </svg></span>
+            <span class="label">dedi.run</span>
+        </a>
 
-        <div class="side-foot">
-            <a href="https://x.com/telep_io" target="_blank" rel="noopener">x</a>
-            <a href="https://github.com/JonTelep" target="_blank" rel="noopener">github</a>
-            <a href="https://telep.io" target="_blank" rel="noopener">telep.io</a>
-            <a href="/terminal">terminal</a>
-        </div>
-    </aside>
+        <a class="piece" data-obj="crown" href="https://thepriceofkings.com" target="_blank" rel="noopener noreferrer" aria-label="The Price of Kings. A game where every crown has a price. Visit. Opens in a new tab.">
+            <span class="caption"><strong>The Price of Kings</strong><span class="desc">A game where every crown has a price.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:100px"><svg viewBox="0 0 120 100" aria-hidden="true">
+                <g class="crown">
+                    <path fill="#e0b03c" d="M14 76 L26 34 L44 54 L60 14 L76 54 L94 34 L106 76 Z"/>
+                    <path fill="#f6de8a" opacity=".75" d="M20 76 L30 40 L44 56 L60 22 L66 32 L50 58 L34 44 L24 76 Z"/>
+                    <rect x="12" y="74" width="96" height="12" rx="2" fill="#c8962c"/>
+                    <rect x="12" y="74" width="96" height="4" fill="#f3e0a0"/>
+                    <circle cx="60" cy="46" r="5" fill="#8d2f34"/>
+                    <circle cx="58.2" cy="44.4" r="1.6" fill="#f7d0cc"/>
+                    <circle cx="26" cy="34" r="3.4" fill="#f8e7b0"/>
+                    <circle cx="60" cy="14" r="3.4" fill="#f8e7b0"/>
+                    <circle cx="94" cy="34" r="3.4" fill="#f8e7b0"/>
+                    <path class="glint" d="M40 16 h6 L30 78 h-6 Z" fill="#fff" opacity="0"/>
+                    <g class="sparks">
+                        <circle class="spark" cx="12" cy="28" r="2.1" fill="#f8e7b0"/>
+                        <circle class="spark" cx="108" cy="24" r="1.6" fill="#fff"/>
+                        <circle class="spark" cx="60" cy="4" r="1.6" fill="#f8e7b0"/>
+                    </g>
+                </g>
+            </svg></span>
+            <span class="label">The Price of Kings</span>
+        </a>
 
-    <!-- ================= content ================= -->
-    <main id="content">
+        <a class="piece" data-obj="chest" href="https://starterloot.com" target="_blank" rel="noopener noreferrer" aria-label="StarterLoot. Free AI tools for game devs. Visit. Opens in a new tab.">
+            <span class="caption"><strong>StarterLoot</strong><span class="desc">Free AI tools for game devs.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:118px"><svg viewBox="0 0 150 130" aria-hidden="true">
+                <path d="M114 80 l18 8 v32 l-18-8 z" fill="#87aa28"/>
+                <rect x="28" y="80" width="86" height="36" rx="3" fill="#c6de48"/>
+                <rect x="28" y="80" width="86" height="9" fill="#a8c634"/>
+                <rect x="28" y="96" width="86" height="7" fill="#daf08a"/>
+                <path d="M28 80 l16-10 h86 l-16 10 z" fill="#e9f99a"/>
+                <path d="M42 78 l10-6 h62 l-10 6 z" fill="#24300e"/>
+                <rect x="63" y="88" width="16" height="13" rx="2" fill="#e8ca6c"/>
+                <circle cx="71" cy="95" r="2.2" fill="#6d5016"/>
+                <g class="lid">
+                    <path d="M26 76 l16-14 h88 l-16 14 z" fill="#d6f06a"/>
+                    <path d="M114 76 l16-8 v9 l-16 9 z" fill="#9dbe32"/>
+                    <path d="M40 66 h68 v5 H40 z" fill="#f4ffc2"/>
+                </g>
+                <g class="sparks">
+                    <circle class="spark" cx="64" cy="70" r="4" fill="#f6d35c"/>
+                    <circle class="spark" cx="82" cy="62" r="2.6" fill="#fff6c4"/>
+                    <circle class="spark" cx="96" cy="72" r="3" fill="#f0c44a"/>
+                    <circle class="spark" cx="74" cy="52" r="1.8" fill="#fff"/>
+                </g>
+            </svg></span>
+            <span class="label">StarterLoot</span>
+        </a>
 
-        <!-- 01 hello: face first -->
-        <section id="hello" class="sec">
-            <div class="hello-grid">
-                <div class="portrait-wrap">
-                    <canvas id="portrait" width="343" height="343" aria-label="Portrait of Jonathan Telep"></canvas>
-                    <div class="portrait-frame" aria-hidden="true">
-                        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-                        <span class="scanline"></span>
-                    </div>
-                    <p class="plate">plate 00 — jon — 41.4993° n, 81.6944° w</p>
-                </div>
+        <a class="piece" data-obj="play" href="https://sumvid.app" target="_blank" rel="noopener noreferrer" aria-label="Sumvid. AI summaries of YouTube videos, in any language. Visit. Opens in a new tab.">
+            <span class="caption"><strong>Sumvid</strong><span class="desc">AI summaries of YouTube videos, in any language.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:104px"><svg viewBox="0 0 120 86" aria-hidden="true">
+                <rect x="14" y="12" width="92" height="62" rx="14" fill="#1a1a1a"/>
+                <path d="M14 26 a14 14 0 0 1 14-14 h64 a14 14 0 0 1 14 14 v8 H14 z" fill="#333" opacity=".45"/>
+                <path class="play" d="M50 32 l24 13 -24 13 z" fill="#fff"/>
+                <rect class="sumline" x="34" y="40" width="52" height="3.5" rx="1.5" fill="#fff" style="--d:.42s"/>
+                <rect class="sumline" x="42" y="48" width="30" height="3.5" rx="1.5" fill="#c8c8c8" style="--d:.56s"/>
+            </svg></span>
+            <span class="label">Sumvid</span>
+        </a>
 
-                <div class="hello-copy">
-                    <p class="kicker"><i class="live"></i> online from cleveland, ohio</p>
-                    <h1 class="h1"><span class="typed" data-text="hi, i'm jon."></span><span class="caret"></span></h1>
-                    <p class="lede">
-                        i build software on the side, ship it on the open internet, and leave the source on
-                        <a href="https://github.com/JonTelep" target="_blank" rel="noopener">github</a>.
-                        through <a href="https://telep.io" target="_blank" rel="noopener">telep io</a> i do the same for other people.
-                    </p>
-                    <p class="lede dim">
-                        the latest thing live is <a href="https://bark.telep.io" target="_blank" rel="noopener">barkmarks</a>.
-                        the thing i'm building toward right now is <a href="https://telep.tools" target="_blank" rel="noopener">telep.tools</a>.
-                    </p>
-                    <div class="cta-row">
-                        <a class="btn" href="#contact">work with me <span>↓</span></a>
-                        <a class="btn ghost" href="#sun-section">keep scrolling <span>↓</span></a>
-                    </div>
-                    <ul class="facts">
-                        <li><b data-count="7">0</b><span>apps online</span></li>
-                        <li><b data-count="3">0</b><span>live feeds</span></li>
-                        <li><b data-count="12" data-suffix="+">0</b><span>terminal cmds</span></li>
-                        <li><b data-count="216">0</b><span>area code</span></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="scroll-cue" aria-hidden="true"><span></span>the sun is below</div>
-        </section>
+        <a class="piece" data-obj="bloom" href="https://bloomer.news" target="_blank" rel="noopener noreferrer" aria-label="Bloomer.news. Positive AI news, every day. Visit. Opens in a new tab.">
+            <span class="caption"><strong>Bloomer.news</strong><span class="desc">Positive AI news, every day.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:96px"><svg viewBox="0 0 120 140" aria-hidden="true">
+                <path d="M60 100 C60 100 24 90 32 54 C38 32 60 42 60 66 Z" fill="#5c983c"/>
+                <path d="M60 100 C60 100 96 90 88 52 C82 30 60 42 60 66 Z" fill="#3c7630"/>
+                <path d="M60 102 C60 102 42 52 60 22 C78 52 60 102 60 102 Z" fill="#7cb856"/>
+                <path d="M60 98 C52 66 30 62 22 76 C36 80 48 88 60 98 Z" fill="#4a8636"/>
+                <path d="M60 98 C68 66 92 60 100 74 C86 80 72 88 60 98 Z" fill="#2e662c"/>
+                <g transform="translate(60 36)">
+                    <g class="bloom">
+                        <ellipse cx="0" cy="-14" rx="5" ry="11" fill="#f0c14e"/>
+                        <ellipse cx="12" cy="-6" rx="5" ry="11" transform="rotate(60)" fill="#e39b34"/>
+                        <ellipse cx="-12" cy="-6" rx="5" ry="11" transform="rotate(-60)" fill="#e39b34"/>
+                        <ellipse cx="8" cy="8" rx="4.5" ry="10" transform="rotate(130)" fill="#f0c14e"/>
+                        <ellipse cx="-8" cy="8" rx="4.5" ry="10" transform="rotate(-130)" fill="#f0c14e"/>
+                        <circle r="4.2" fill="#f8e7a4"/>
+                    </g>
+                </g>
+                <path d="M36 98 h48 l-7 30 H43 z" fill="#ddd4c6"/>
+                <ellipse cx="60" cy="98" rx="24" ry="7" fill="#cfc6b8"/>
+                <ellipse cx="60" cy="98" rx="14" ry="4" fill="#3c4a2e"/>
+                <path d="M40 104 h40 l-1 5 H41 z" fill="#f4efe8" opacity=".75"/>
+            </svg></span>
+            <span class="label">Bloomer.news</span>
+        </a>
 
-        <!-- 02 the sun: the pitch -->
-        <section id="sun-section" class="sec sun-sec">
-            <div class="sun-copy">
-                <p class="orbit-tag"><i></i>sol · 0.00 au</p>
-                <h2 class="h-big"><span class="line">the universe</span><span class="line">is possible.</span></h2>
-                <p class="h-sub">let me help you achieve it.</p>
-                <p class="lede">
-                    every project starts as a bright idea you keep circling back to. i take that idea and turn it into
-                    something that runs: an app people can open, an api you can call, a pipeline that quietly does the job.
-                    this is my side gig, which means you get me, not a ticket queue.
-                </p>
-                <div class="pitch">
-                    <div class="pitch-item">
-                        <span class="pi-num">i.</span>
-                        <h3>shape it</h3>
-                        <p>a call, a sketch, a scope. we figure out the smallest version that's real.</p>
-                    </div>
-                    <div class="pitch-item">
-                        <span class="pi-num">ii.</span>
-                        <h3>build it</h3>
-                        <p>web apps, apis, data tools, the boring glue. built fast, kept simple.</p>
-                    </div>
-                    <div class="pitch-item">
-                        <span class="pi-num">iii.</span>
-                        <h3>launch it</h3>
-                        <p>deployed, monitored, and handed over with the keys. then we go further out.</p>
-                    </div>
-                </div>
-                <div class="cta-row">
-                    <a class="btn" href="#contact">request time <span>↓</span></a>
-                </div>
-            </div>
-        </section>
+        <a class="piece" data-obj="laptop" href="https://telep.io" target="_blank" rel="noopener noreferrer" aria-label="telep.io. Websites for small businesses in Northeast Ohio. Visit. Opens in a new tab.">
+            <span class="caption"><strong>telep.io</strong><span class="desc">Websites for small businesses in Northeast Ohio.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:118px"><svg viewBox="0 0 150 112" aria-hidden="true">
+                <path d="M44 14 h64 a3 3 0 0 1 3 3 v52 H41 V17 a3 3 0 0 1 3-3z" fill="#2c2c2c"/>
+                <rect x="46" y="18" width="60" height="46" fill="#0e0e0e"/>
+                <g class="site">
+                    <rect x="48" y="20" width="56" height="7" style="--d:.05s" fill="#d5dee8"/>
+                    <rect x="48" y="30" width="16" height="30" style="--d:.16s" fill="#c3ceda"/>
+                    <rect x="68" y="31" width="34" height="3" style="--d:.26s" fill="#9aadc0"/>
+                    <rect x="68" y="38" width="30" height="3" style="--d:.34s" fill="#b7c4d2"/>
+                    <rect x="68" y="45" width="32" height="3" style="--d:.42s" fill="#b7c4d2"/>
+                    <rect x="68" y="52" width="18" height="3" style="--d:.5s" fill="#b7c4d2"/>
+                </g>
+                <path d="M26 72 h100 l10 16 H16 z" fill="#d4d4d4"/>
+                <path d="M32 78 h88 v3 H32 z" fill="#b0b0b0"/>
+                <rect x="62" y="73" width="26" height="2.4" rx="1" fill="#9c9c9c"/>
+            </svg></span>
+            <span class="label">telep.io</span>
+        </a>
 
-        <!-- 03 what i build -->
-        <section id="build" class="sec">
-            <p class="orbit-tag"><i></i>earth · 1.00 au</p>
-            <h2 class="h2">what i build</h2>
-            <p class="sec-sub">three kinds of things, all of them running somewhere right now.</p>
+        <a class="piece" data-obj="paper" href="https://news.telep.io" target="_blank" rel="noopener noreferrer" aria-label="news.telep.io. One fact-checked news story a day. Visit. Opens in a new tab.">
+            <span class="caption"><strong>news.telep.io</strong><span class="desc">One fact-checked news story a day.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:104px"><svg viewBox="0 0 150 130" aria-hidden="true">
+                <g class="paper">
+                    <path d="M22 18 h70 v96 l-35 8 l-35-8 z" fill="#f7f4ee"/>
+                    <path d="M26 24 h62 v11 H26 z" fill="#1c1c1c"/>
+                    <path d="M30 42 h24 v22 H30 z" fill="#e3dcd0"/>
+                    <path d="M58 42 h28 v2.5 H58 z" fill="#d9d2c6"/>
+                    <path d="M58 48 h28 v2.5 H58 z" fill="#d9d2c6"/>
+                    <path d="M58 54 h18 v2.5 H58 z" fill="#d9d2c6"/>
+                    <path d="M30 70 h56 v2.5 H30 z" fill="#e7e0d4"/>
+                    <path d="M30 76 h56 v2.5 H30 z" fill="#e7e0d4"/>
+                    <g class="fold">
+                        <path d="M92 22 h40 v88 l-20 6 V22 z" fill="#fbf8f3"/>
+                        <path d="M92 22 v92" stroke="#e4ddd2" stroke-width="1"/>
+                        <g class="cols">
+                            <path d="M98 32 h28 v2.5 H98 z" fill="#d2cbc0"/>
+                            <path d="M98 38 h28 v2.5 H98 z" fill="#d2cbc0"/>
+                            <path d="M98 44 h20 v2.5 H98 z" fill="#d2cbc0"/>
+                            <path d="M98 54 h28 v2.5 H98 z" fill="#ddd6cb"/>
+                            <path d="M98 60 h28 v2.5 H98 z" fill="#ddd6cb"/>
+                            <path d="M98 66 h16 v2.5 H98 z" fill="#ddd6cb"/>
+                        </g>
+                    </g>
+                </g>
+            </svg></span>
+            <span class="label">news.telep.io</span>
+        </a>
 
-            <div class="build-grid">
-                <article class="build-card">
-                    <div class="viz viz-products" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                    <h3>products</h3>
-                    <p>small apps with one job. minesSwept is one minesweeper board everyone digs together. barkmarks tells you when the dog will bark at the movie. sumvid summarizes videos. bloomer is positive ai news. starterloot collects free ai tools for new game devs. telep.tools is where they'll all live.</p>
-                    <a href="#projects" class="more">see projects →</a>
-                </article>
-                <article class="build-card">
-                    <div class="viz viz-tools" aria-hidden="true">
-                        <em>{</em><em>"schema"</em><em>:</em><em>[</em><em>…</em><em>]</em><em>}</em>
-                    </div>
-                    <h3>developer tools</h3>
-                    <p>paste something in, get something useful out. no sign-up, no tracking. a json formatter so far.</p>
-                    <a href="/jsonify/" class="more">open jsonify →</a>
-                </article>
-                <article class="build-card">
-                    <div class="viz viz-signals" aria-hidden="true">
-                        <svg viewBox="0 0 200 60" preserveAspectRatio="none"><polyline class="wave" points="0,30 10,28 20,34 30,20 40,36 50,30 60,26 70,40 80,22 90,30 100,32 110,18 120,38 130,28 140,30 150,24 160,36 170,30 180,26 190,34 200,30"/></svg>
-                    </div>
-                    <h3>live data</h3>
-                    <p>weather from noaa, mortgage rates from fred, launches from the space devs. pulled live, proxied through nginx, printed in a terminal.</p>
-                    <a href="#systems" class="more" data-cmd="space">run space →</a>
-                </article>
-            </div>
-        </section>
+        <a class="piece" data-obj="tile" href="https://minesswept.com" target="_blank" rel="noopener noreferrer" aria-label="minesSwept. One shared minesweeper round, a thousand squares wide. Visit. Opens in a new tab.">
+            <span class="caption"><strong>minesSwept</strong><span class="desc">One shared minesweeper round, a thousand squares wide.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:74px"><span class="tile" aria-hidden="true"><span class="face front"></span><span class="face back"><span class="flag"></span></span></span></span>
+            <span class="label">minesSwept</span>
+        </a>
 
-        <!-- 04 projects -->
-        <section id="projects" class="sec">
-            <p class="orbit-tag"><i></i>mars · 1.52 au</p>
-            <h2 class="h2">projects</h2>
-            <p class="sec-sub">newest first. green is live, amber is being built.</p>
+        <a class="piece" data-obj="civic" href="https://openmedina.org" target="_blank" rel="noopener noreferrer" aria-label="OpenMedina. Open government for Medina County, Ohio. Visit. Opens in a new tab.">
+            <span class="caption"><strong>OpenMedina</strong><span class="desc">Open government for Medina County, Ohio.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:112px"><svg viewBox="0 0 140 130" aria-hidden="true">
+                <path d="M16 108 h108 v8 H16 z" fill="#cbbfae"/>
+                <path d="M24 100 h92 v8 H24 z" fill="#ddd2c1"/>
+                <path d="M32 58 L70 30 L108 58 Z" fill="#f3e9da"/>
+                <path d="M70 34 L104 58 H36 Z" fill="#e7dccb"/>
+                <rect x="30" y="58" width="80" height="8" fill="#d9cebd"/>
+                <g fill="#f4ece1">
+                    <rect x="36" y="68" width="10" height="32"/>
+                    <rect x="54" y="68" width="10" height="32"/>
+                    <rect x="72" y="68" width="10" height="32"/>
+                    <rect x="90" y="68" width="10" height="32"/>
+                </g>
+                <g fill="#cfc3b2">
+                    <rect x="46" y="70" width="8" height="30"/>
+                    <rect x="64" y="70" width="8" height="30"/>
+                    <rect x="82" y="70" width="8" height="30"/>
+                </g>
+                <g class="pin">
+                    <path d="M70 8 c-8 0-14 6-14 13.5 0 10 14 22 14 22 s14-12 14-22 c0-7.5-6-13.5-14-13.5z" fill="#c4554a"/>
+                    <circle cx="70" cy="21" r="4.5" fill="#f6e8e4"/>
+                </g>
+            </svg></span>
+            <span class="label">OpenMedina</span>
+        </a>
 
-            <div class="cards">
-                <a class="card" href="https://github.com/JonTelep/unplayer" target="_blank" rel="noopener">
-                    <div class="card-art art-term" aria-hidden="true">
-                        <pre><span class="g">~ $</span> unplayer https://…/watch/live
-<span class="g">~ $</span> stream found. mpv open.
-<span class="g">~ $</span> no ads, no popups.<span class="cur">▍</span></pre>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 01 · unplayer · 2026</p>
-                    <h3>unplayer</h3>
-                    <p>watch any web video stream in mpv. paste a link, it finds the real stream inside the page's player, and the site's ads, popups and trackers never run.</p>
-                    <div class="tags"><span>cli</span><span>mpv</span><span>open source</span></div>
-                    <span class="open">github ↗</span>
-                </a>
+        <a class="piece" data-obj="quote" href="https://publaish.com" target="_blank" rel="noopener noreferrer" aria-label="Publaish. See if AI answers mention your business. Visit. Opens in a new tab.">
+            <span class="caption"><strong>Publaish</strong><span class="desc">See if AI answers mention your business.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:96px"><svg viewBox="0 0 120 110" aria-hidden="true">
+                <path d="M18 24 h78 a12 12 0 0 1 12 12 v34 a12 12 0 0 1-12 12 H52 l-16 18 v-18 H18 a12 12 0 0 1-12-12 V36 a12 12 0 0 1 12-12z" fill="#fbfbfb" stroke="#e0e0dc"/>
+                <circle cx="36" cy="50" r="3.2" fill="#1c1c1c"/>
+                <circle cx="48" cy="50" r="3.2" fill="#1c1c1c"/>
+                <circle cx="60" cy="50" r="3.2" fill="#1c1c1c"/>
+                <circle class="mention" cx="86" cy="46" r="5" fill="#1c1c1c"/>
+                <g class="ping">
+                    <circle cx="86" cy="46" r="8" fill="none" stroke="#1c1c1c" stroke-width="1.4"/>
+                    <circle cx="86" cy="46" r="8" fill="none" stroke="#1c1c1c" stroke-width="1.4"/>
+                </g>
+            </svg></span>
+            <span class="label">Publaish</span>
+        </a>
 
-                <a class="card" href="https://bloomer.news" target="_blank" rel="noopener">
-                    <div class="card-art art-sumvid" aria-hidden="true">
-                        <div class="film"><i></i><i></i><i></i><i></i><i></i></div>
-                        <div class="lines"><i></i><i></i><i></i></div>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 02 · bloomer-news · 2026</p>
-                    <h3>bloomer</h3>
-                    <p>positive ai news for bloomers. real breakthroughs, helpful tools, and the milestones of ai history, every summary linked to its source.</p>
-                    <div class="tags"><span>ai</span><span>news</span><span>newsletter</span></div>
-                    <span class="open">open ↗</span>
-                </a>
+        <a class="piece" data-obj="tools" href="https://telep.tools" target="_blank" rel="noopener noreferrer" aria-label="telep.tools. Every tool he builds, on one floor. Visit. Opens in a new tab.">
+            <span class="caption"><strong>telep.tools</strong><span class="desc">Every tool he builds, on one floor.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:108px"><svg viewBox="0 0 130 110" aria-hidden="true">
+                <path d="M24 58 h84 v38 H24 z" fill="#34383d"/>
+                <path d="M24 86 h84 v10 H24 z" fill="#2a2e32"/>
+                <g class="tool">
+                    <path d="M46 78 h22 v4 H46 z" fill="#d5d8dc"/>
+                    <path d="M64 74 h8 v12 h-8 z" fill="#c5c8cc"/>
+                    <circle cx="50" cy="80" r="6" fill="none" stroke="#d5d8dc" stroke-width="3"/>
+                </g>
+                <g class="lid2">
+                    <path d="M22 46 h88 v16 H22 z" fill="#454b52"/>
+                    <path d="M22 46 h88 v5 H22 z" fill="#5c636b"/>
+                    <path d="M52 34 h26 v14 H52 z" fill="none" stroke="#5c636b" stroke-width="5"/>
+                </g>
+                <rect x="58" y="62" width="16" height="5" rx="1" fill="#d4b06a"/>
+            </svg></span>
+            <span class="label">telep.tools</span>
+        </a>
 
-                <a class="card" href="https://starterloot.com" target="_blank" rel="noopener">
-                    <div class="card-art art-json" aria-hidden="true">
-                        <pre>{
-  <b>"loot"</b>: [ <i>"sprites"</i>, <i>"music"</i>, <i>"voice"</i> ],
-  <b>"price"</b>: <i>"free"</i>
-}</pre>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 03 · starterloot · 2026</p>
-                    <h3>starterloot</h3>
-                    <p>a free, curated library of ai tools for beginners starting game development. art, 3d, animation, music, voice and code, each with a beginner rating.</p>
-                    <div class="tags"><span>game dev</span><span>ai</span><span>directory</span></div>
-                    <span class="open">open ↗</span>
-                </a>
+        <a class="piece" data-obj="stamp" href="https://tariffrefundready.com" target="_blank" rel="noopener noreferrer" aria-label="Tariff Refund Finder. A plain English guide to tariff refunds. Visit. Opens in a new tab.">
+            <span class="caption"><strong>Tariff Refund Finder</strong><span class="desc">A plain English guide to tariff refunds.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:74px"><svg viewBox="0 0 100 124" aria-hidden="true">
+                <path d="M22 12 h44 l16 16 v82 H22 z" fill="#f7f4ee"/>
+                <path d="M66 12 v16 h16" fill="#e7e1d4"/>
+                <path d="M30 40 h40 v3 H30 z" fill="#e0dbd0"/>
+                <path d="M30 48 h40 v3 H30 z" fill="#e0dbd0"/>
+                <path d="M30 56 h28 v3 H30 z" fill="#e0dbd0"/>
+                <g class="stamp">
+                    <circle cx="58" cy="86" r="15" fill="none" stroke="#2f7d48" stroke-width="2"/>
+                    <path d="M50 86 l6 6 12-14" fill="none" stroke="#2f7d48" stroke-width="2.2"/>
+                </g>
+            </svg></span>
+            <span class="label">Tariff Refund Finder</span>
+        </a>
 
-                <a class="card" href="https://github.com/JonTelep/jclip" target="_blank" rel="noopener">
-                    <div class="card-art art-term" aria-hidden="true">
-                        <pre><span class="g">~ $</span> jclip https://youtu.be/… 2:53 8:05
-<span class="g">~ $</span> saved ~/Videos/clip.mp4
-<span class="g">~ $</span> one command.<span class="cur">▍</span></pre>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 04 · jclip · 2026</p>
-                    <h3>jclip</h3>
-                    <p>clip a section of a youtube or x video to mp4 or mp3 in one command. the clip lands in your videos folder.</p>
-                    <div class="tags"><span>cli</span><span>yt-dlp</span><span>ffmpeg</span></div>
-                    <span class="open">github ↗</span>
-                </a>
+        <a class="piece" data-obj="bag" href="https://agenticcommercecheck.com" target="_blank" rel="noopener noreferrer" aria-label="ShopReady. Check whether AI shopping can read your products. Visit. Opens in a new tab.">
+            <span class="caption"><strong>ShopReady</strong><span class="desc">Check whether AI shopping can read your products.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:84px"><svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M28 50 h64 l-8 56 H36 z" fill="#f3eee6"/>
+                <path d="M34 50 h52 l-6 56 H40 z" fill="#fbf8f4"/>
+                <path class="handle" d="M44 50 C44 28 76 28 76 50" fill="none" stroke="#222" stroke-width="3.2"/>
+                <g class="check">
+                    <circle cx="86" cy="86" r="13" fill="#2f7d48"/>
+                    <path d="M79 86 l5 5 10-11" fill="none" stroke="#fff" stroke-width="2.4"/>
+                </g>
+            </svg></span>
+            <span class="label">ShopReady</span>
+        </a>
 
-                <a class="card" href="https://github.com/Telep-IO/oposse" target="_blank" rel="noopener">
-                    <div class="card-art art-term" aria-hidden="true">
-                        <pre><span class="g">~ $</span> omarchy plugin add …/oposse.git
-<span class="g">~ $</span> muse, dots, grok bot
-<span class="g">~ $</span> one icon in the bar.<span class="cur">▍</span></pre>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 05 · oposse · 2026</p>
-                    <h3>oposse</h3>
-                    <p>an open source omarchy plugin that puts all your personal assistants (muse, chatgpt dots and grok bot) behind one icon in the bar. combines omusey and odotsy.</p>
-                    <div class="tags"><span>omarchy</span><span>plugin</span><span>open source</span></div>
-                    <span class="open">github ↗</span>
-                </a>
+        <a class="piece" data-obj="scales" href="https://aichatbotlaws.com" target="_blank" rel="noopener noreferrer" aria-label="AI Chatbot Laws. AI chatbot safety laws, state by state. Visit. Opens in a new tab.">
+            <span class="caption"><strong>AI Chatbot Laws</strong><span class="desc">AI chatbot safety laws, state by state.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:108px"><svg viewBox="0 0 140 120" aria-hidden="true">
+                <rect x="66" y="28" width="8" height="62" rx="1" fill="#d4b06a"/>
+                <rect x="50" y="88" width="40" height="8" rx="1" fill="#c49a52"/>
+                <circle cx="70" cy="22" r="7" fill="#e6c98a"/>
+                <g class="beam">
+                    <path d="M18 40 h104" stroke="#d4b06a" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M22 40 l-8 24 h26 l-8-24" fill="none" stroke="#e2c07a" stroke-width="2"/>
+                    <path d="M112 40 l-8 24 h26 l-8-24" fill="none" stroke="#e2c07a" stroke-width="2"/>
+                    <path d="M14 64 h26" stroke="#c9a25e" stroke-width="2"/>
+                    <path d="M104 64 h26" stroke="#c9a25e" stroke-width="2"/>
+                </g>
+            </svg></span>
+            <span class="label">AI Chatbot Laws</span>
+        </a>
 
-                <a class="card" href="https://github.com/JonTelep/ai-studio" target="_blank" rel="noopener">
-                    <div class="card-art art-sumvid" aria-hidden="true">
-                        <div class="film"><i></i><i></i><i></i><i></i><i></i></div>
-                        <div class="lines"><i></i><i></i><i></i></div>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 06 · ai-studio · 2026</p>
-                    <h3>ai studio</h3>
-                    <p>an open source ai video studio. describe a shot list and it orchestrates image, video, voice and sound models, then edits everything into a finished mp4. bring your own keys.</p>
-                    <div class="tags"><span>ai</span><span>video</span><span>open source</span></div>
-                    <span class="open">github ↗</span>
-                </a>
+        <a class="piece" data-obj="data" href="https://easydataquality.com" target="_blank" rel="noopener noreferrer" aria-label="Easy Data Quality. Connect Postgres and see data quality issues. Visit. Opens in a new tab.">
+            <span class="caption"><strong>Easy Data Quality</strong><span class="desc">Connect Postgres and see data quality issues.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:88px"><svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M24 34 v44 c0 8 16 14 36 14 s36-6 36-14 V34" fill="#c5d0dc"/>
+                <path d="M24 34 v14 c0 8 16 14 36 14 s36-6 36-14 V34 c0 8-16 14-36 14 S24 42 24 34 z" fill="#d7e1ea"/>
+                <ellipse cx="60" cy="34" rx="36" ry="12" fill="#f4f8fb"/>
+                <ellipse cx="60" cy="34" rx="16" ry="5" fill="#c5d2de"/>
+                <path class="scan" d="M28 40 h64" stroke="#6ea37a" stroke-width="2"/>
+                <g class="ok">
+                    <circle cx="90" cy="92" r="13" fill="#3d9a62"/>
+                    <path d="M83 92 l5 5 10-11" fill="none" stroke="#fff" stroke-width="2.4"/>
+                </g>
+            </svg></span>
+            <span class="label">Easy Data Quality</span>
+        </a>
 
-                <a class="card" href="https://github.com/JonTelep/local-library" target="_blank" rel="noopener">
-                    <div class="card-art art-json" aria-hidden="true">
-                        <pre>{
-  <b>"ask"</b>: <i>"anything in wikipedia"</i>,
-  <b>"runs"</b>: <i>"offline, on your box"</i>
-}</pre>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 07 · local-library · 2026</p>
-                    <h3>local library</h3>
-                    <p>ask questions about anything in wikipedia from any device on your network, answered by a small ai model on your own machine from an offline copy, with links to the articles it used.</p>
-                    <div class="tags"><span>offline</span><span>ollama</span><span>kiwix</span></div>
-                    <span class="open">github ↗</span>
-                </a>
+        <a class="piece" data-obj="plane" href="https://publaish.com/refunds" target="_blank" rel="noopener noreferrer" aria-label="RefundRules. Check whether a US airline owes you a refund. Visit. Opens in a new tab.">
+            <span class="caption"><strong>RefundRules</strong><span class="desc">Check whether a US airline owes you a refund.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:120px"><svg viewBox="0 0 150 90" aria-hidden="true">
+                <path class="trail" d="M8 50 h22" stroke="#c5cbd1" stroke-width="2" stroke-linecap="round"/>
+                <g class="plane">
+                    <path d="M18 50 h40 l18-22 h12 l-10 22 h28 l12-8 h8 l-6 12 6 12 h-8 l-12-8 H78 l10 22 H76 L58 54 H18 z" fill="#e7ebef"/>
+                    <path d="M22 50 h34 l16-18 h6 L68 50 h24 l10-6 h5 l-4 6 4 6 h-5 l-10-6 H68 l8 16 h-6 L56 52 H22 z" fill="#f7f8fa"/>
+                </g>
+            </svg></span>
+            <span class="label">RefundRules</span>
+        </a>
 
-                <article class="card">
-                    <div class="card-art art-json" aria-hidden="true">
-                        <pre>{
-  <b>"figures"</b>: [ <i>"prices"</i>, <i>"debt"</i>, <i>"jobs"</i> ],
-  <b>"source"</b>: <i>"official"</i>
-}</pre>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 08 · lets-talk-statistics · 2026</p>
-                    <h3>let's talk statistics</h3>
-                    <p>charts of official u.s. government statistics. prices, the federal debt, unemployment and household income, each with its government source.</p>
-                    <div class="tags"><span>data</span><span>government</span><span>charts</span></div>
-                    <span class="open"><a href="https://letstalkstatistics.com" target="_blank" rel="noopener" aria-label="Open Let's Talk Statistics">open ↗</a><a href="https://github.com/JonTelep/lets-talk-statistics" target="_blank" rel="noopener" aria-label="Let's Talk Statistics source on GitHub">source ↗</a></span>
-                </article>
+        <a class="piece" data-obj="plate" href="https://watshallieat.com" target="_blank" rel="noopener noreferrer" aria-label="Wat Shall I Eat. Tap once for a random restaurant near you. Visit. Opens in a new tab.">
+            <span class="caption"><strong>Wat Shall I Eat</strong><span class="desc">Tap once for a random restaurant near you.</span><span class="visit">Visit</span></span>
+            <span class="figurine" style="--w:112px"><svg viewBox="0 0 140 100" aria-hidden="true">
+                <ellipse cx="62" cy="74" rx="42" ry="13" fill="#e3e3e3"/>
+                <ellipse cx="62" cy="72" rx="42" ry="13" fill="#fbfbfb"/>
+                <ellipse cx="62" cy="72" rx="26" ry="8" fill="#f1f1f1"/>
+                <g class="food">
+                    <ellipse cx="62" cy="68" rx="16" ry="6" fill="#e7b15a"/>
+                    <circle cx="54" cy="66" r="4.5" fill="#d4654a"/>
+                    <circle cx="68" cy="65" r="3.6" fill="#6a9a44"/>
+                </g>
+                <g class="cloche">
+                    <path d="M28 70 h68" stroke="#cfcfcf" stroke-width="3"/>
+                    <path d="M34 70 C34 42 90 42 90 70" fill="#f5f5f5" stroke="#e1e1e1"/>
+                    <circle cx="62" cy="42" r="3.2" fill="#c8c8c8"/>
+                </g>
+                <g fill="none" stroke="#c0c0c0" stroke-width="2">
+                    <path d="M112 28 v42"/>
+                    <path d="M106 28 v12 M112 28 v12 M118 28 v12"/>
+                    <path d="M106 40 h12"/>
+                </g>
+            </svg></span>
+            <span class="label">Wat Shall I Eat</span>
+        </a>
+    </nav>
+    <script src="js/shelf.js"></script>
 
-                <article class="card">
-                    <div class="card-art art-mine" aria-hidden="true">
-                        <div class="grid">
-                            <i></i><i class="on"></i><i></i><i class="flag"></i><i></i><i></i>
-                            <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i>
-                            <i></i><i class="on"></i><i class="mine"></i><i class="on"></i><i></i><i></i>
-                            <i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="flag"></i>
-                        </div>
-                        <span class="stamp shipped">shipped</span>
-                    </div>
-                    <p class="plate">plate 09 · mines-swept · 2026</p>
-                    <h3>minesSwept</h3>
-                    <p>One minesweeper board. A million cells. Everyone digs together, live. One mine ends it for everyone.</p>
-                    <div class="tags"><span>cloudflare workers</span><span>durable objects</span><span>websockets</span></div>
-                    <span class="open"><a href="https://minesswept.com" target="_blank" rel="noopener" aria-label="Play minesSwept">open ↗</a><a href="https://github.com/JonTelep/mines-swept" target="_blank" rel="noopener" aria-label="minesSwept source on GitHub">source ↗</a></span>
-                </article>
-
-                <a class="card" href="https://bark.telep.io" target="_blank" rel="noopener">
-                    <div class="card-art art-bark" aria-hidden="true">
-                        <div class="meter"><i></i><i></i><i></i><i></i><i></i></div>
-                        <div class="track"><b></b><b></b><b></b><b></b></div>
-                        <span class="stamp shipped">shipped</span>
-                    </div>
-                    <p class="plate">plate 10 · barkmarks · 2026 · latest</p>
-                    <h3>barkmarks</h3>
-                    <p>know when the dog will bark. search a movie or show, get a bark grade and timestamps for the doorbells, howls, and squeaky toys on screen — so you can mute before the dog ruins the night.</p>
-                    <div class="tags"><span>movies</span><span>dogs</span><span>search</span></div>
-                    <span class="open">open ↗</span>
-                </a>
-
-                <a class="card" href="https://sumvid.app" target="_blank" rel="noopener">
-                    <div class="card-art art-sumvid" aria-hidden="true">
-                        <div class="film"><i></i><i></i><i></i><i></i><i></i></div>
-                        <div class="lines"><i></i><i></i><i></i></div>
-                        <span class="stamp shipped">shipped</span>
-                    </div>
-                    <p class="plate">plate 11 · sumvid-app · 2026</p>
-                    <h3>sumvid</h3>
-                    <p>a summarization of videos. paste a link, get the point.</p>
-                    <div class="tags"><span>ai</span><span>video</span><span>summarization</span></div>
-                    <span class="open">open ↗</span>
-                </a>
-
-                <a class="card" href="https://telep.tools" target="_blank" rel="noopener">
-                    <div class="card-art art-tools" aria-hidden="true">
-                        <div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 12 · telep-tools · 2026</p>
-                    <h3>telep.tools</h3>
-                    <p>the shipyard. every tool i build, on one floor.</p>
-                    <div class="tags"><span>platform</span><span>tools</span><span>saas</span></div>
-                    <span class="open">open ↗</span>
-                </a>
-
-                <a class="card" href="https://easydataquality.com" target="_blank" rel="noopener">
-                    <div class="card-art art-postgres" aria-hidden="true">
-                        <svg viewBox="0 0 200 110"><g class="edges"><line x1="40" y1="30" x2="100" y2="55"/><line x1="160" y1="30" x2="100" y2="55"/><line x1="100" y1="55" x2="60" y2="90"/><line x1="100" y1="55" x2="150" y2="90"/></g><g class="nodes"><rect x="20" y="18" width="40" height="24" rx="3"/><rect x="140" y="18" width="40" height="24" rx="3"/><rect x="80" y="43" width="40" height="24" rx="3"/><rect x="40" y="78" width="40" height="24" rx="3"/><rect x="130" y="78" width="40" height="24" rx="3"/></g></svg>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 13 · easy-data-quality · 2026</p>
-                    <h3>easy data quality</h3>
-                    <p>data quality checks made easy. point it at your data, find out what's wrong with it.</p>
-                    <div class="tags"><span>data</span><span>quality</span><span>checks</span></div>
-                    <span class="open">open ↗</span>
-                </a>
-
-                <a class="card" href="https://github.com/Telep-IO/seploy" target="_blank" rel="noopener">
-                    <div class="card-art art-term" aria-hidden="true">
-                        <pre><span class="g">~/app $</span> seploy init
-<span class="g">~/app $</span> seploy ship
-<span class="g">~/app $</span> live.<span class="cur">▍</span></pre>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 14 · seploy · 2026</p>
-                    <h3>seploy</h3>
-                    <p>a deploy utility. get your project from local to live without the ceremony.</p>
-                    <div class="tags"><span>deploy</span><span>cli</span><span>utility</span></div>
-                    <span class="open">github ↗</span>
-                </a>
-
-                <a class="card" href="https://github.com/JonTelep/skills" target="_blank" rel="noopener">
-                    <div class="card-art art-json" aria-hidden="true">
-                        <pre>{
-  <b>"skills"</b>: [ <i>"reusable"</i>, <i>"portable"</i> ],
-  <b>"for"</b>: <i>"claude code"</i>
-}</pre>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 15 · skills · 2026</p>
-                    <h3>skill directory</h3>
-                    <p>my collection of agent skills. packaged instructions that make claude better at specific jobs.</p>
-                    <div class="tags"><span>ai</span><span>skills</span><span>open source</span></div>
-                    <span class="open">github ↗</span>
-                </a>
-
-                <a class="card" href="https://plugins.omarchy.org/plugin.html?id=telep.muse" target="_blank" rel="noopener">
-                    <div class="card-art art-term" aria-hidden="true">
-                        <pre><span class="g">~ $</span> omarchy plugin add …/omusey.git
-<span class="g">~ $</span> omarchy restart shell
-<span class="g">~ $</span> muse, in the bar.<span class="cur">▍</span></pre>
-                        <span class="stamp shipped">live</span>
-                    </div>
-                    <p class="plate">plate 16 · omusey · 2026</p>
-                    <h3>omusey</h3>
-                    <p>an open source omarchy plugin. click the avatar in the bar and your muse chat drops down from the top of the screen. click again and it tucks away, still loaded.</p>
-                    <div class="tags"><span>omarchy</span><span>plugin</span><span>open source</span></div>
-                    <span class="open">plugin page ↗</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- 05 systems: terminal + directory -->
-        <section id="systems" class="sec">
-            <p class="orbit-tag"><i></i>jupiter · 5.20 au</p>
-            <h2 class="h2">systems</h2>
-            <p class="sec-sub">everything online right now. the terminal is real, type in it.</p>
-
-            <div class="term-window">
-                <div class="term-titlebar">
-                    <span class="tl red"></span><span class="tl yellow"></span><span class="tl green"></span>
-                    <span class="term-title">jon@cleveland : bash</span>
-                    <a class="term-full" href="/terminal" title="open the full terminal">⤢ full</a>
-                </div>
-                <div id="terminal">
-                    <div id="output"></div>
-                    <div class="command-line">
-                        <span class="prompt">~/content $</span>
-                        <input type="text" id="command" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="terminal command">
-                    </div>
-                </div>
-                <div class="term-hints">
-                    <span>try:</span>
-                    <button data-cmd="cat README.md">cat README.md</button>
-                    <button data-cmd="weather cle">weather cle</button>
-                    <button data-cmd="mrate">mrate</button>
-                    <button data-cmd="space">space</button>
-                    <button data-cmd="list">list</button>
-                </div>
-            </div>
-
-            <div class="sys-groups">
-                <div class="sys-group">
-                    <div class="sys-head"><span>products</span><span id="cnt-products">00</span></div>
-                    <a class="sys" href="https://minesswept.com" target="_blank" rel="noopener" data-group="products">
-                        <span class="sys-led"></span><span class="sys-name">minesSwept</span><span class="sys-url">minesswept.com</span><span class="sys-desc">one minesweeper board. a million cells. everyone digs together.</span>
-                    </a>
-                    <a class="sys" href="https://bark.telep.io" target="_blank" rel="noopener" data-group="products">
-                        <span class="sys-led"></span><span class="sys-name">barkmarks</span><span class="sys-url">bark.telep.io</span><span class="sys-desc">bark grades + timestamps for movies and tv. latest live app.</span>
-                    </a>
-                    <a class="sys" href="https://sumvid.app" target="_blank" rel="noopener" data-group="products">
-                        <span class="sys-led"></span><span class="sys-name">sumvid</span><span class="sys-url">sumvid.app</span><span class="sys-desc">video summarization</span>
-                    </a>
-                    <a class="sys" href="https://bloomer.news" target="_blank" rel="noopener" data-group="products">
-                        <span class="sys-led"></span><span class="sys-name">bloomer</span><span class="sys-url">bloomer.news</span><span class="sys-desc">positive ai news for bloomers</span>
-                    </a>
-                    <a class="sys" href="https://starterloot.com" target="_blank" rel="noopener" data-group="products">
-                        <span class="sys-led"></span><span class="sys-name">starterloot</span><span class="sys-url">starterloot.com</span><span class="sys-desc">free ai tools to start making games</span>
-                    </a>
-                    <a class="sys" href="https://telep.tools" target="_blank" rel="noopener" data-group="products">
-                        <span class="sys-led"></span><span class="sys-name">telep.tools</span><span class="sys-url">telep.tools</span><span class="sys-desc">the shipyard. every tool on one floor.</span>
-                    </a>
-                    <a class="sys" href="https://easydataquality.com" target="_blank" rel="noopener" data-group="products">
-                        <span class="sys-led"></span><span class="sys-name">easy data quality</span><span class="sys-url">easydataquality.com</span><span class="sys-desc">data quality checks made easy</span>
-                    </a>
-                </div>
-                <div class="sys-group">
-                    <div class="sys-head"><span>company</span><span id="cnt-company">00</span></div>
-                    <a class="sys" href="https://telep.io" target="_blank" rel="noopener" data-group="company">
-                        <span class="sys-led"></span><span class="sys-name">telep io</span><span class="sys-url">telep.io</span><span class="sys-desc">the studio site</span>
-                    </a>                </div>
-                <div class="sys-group">
-                    <div class="sys-head"><span>dev</span><span id="cnt-dev">00</span></div>
-                    <a class="sys" href="/jsonify/" data-group="dev">
-                        <span class="sys-led"></span><span class="sys-name">jsonify</span><span class="sys-url">/json</span><span class="sys-desc">json parser</span>
-                    </a>
-                    <a class="sys" href="/terminal" data-group="dev">
-                        <span class="sys-led"></span><span class="sys-name">terminal</span><span class="sys-url">/terminal</span><span class="sys-desc">full terminal + editor desktop</span>
-                    </a>
-                    <a class="sys" href="https://letstalkstatistics.com" target="_blank" rel="noopener" data-group="dev">
-                        <span class="sys-led"></span><span class="sys-name">let's talk statistics</span><span class="sys-url">letstalkstatistics.com</span><span class="sys-desc">statistics site</span>
-                    </a>
-                </div>
-                <div class="sys-group">
-                    <div class="sys-head"><span>signals</span><span id="cnt-signals">00</span></div>
-                    <a class="sys" href="#systems" data-cmd="weather cle" data-group="signals">
-                        <span class="sys-led"></span><span class="sys-name">weather</span><span class="sys-url">api.weather.gov</span><span class="sys-desc">noaa forecast. your location, or cleveland.</span>
-                    </a>
-                    <a class="sys" href="#systems" data-cmd="mrate" data-group="signals">
-                        <span class="sys-led"></span><span class="sys-name">mrate</span><span class="sys-url">/api/mrate</span><span class="sys-desc">30-year fixed rate, freddie mac via fred</span>
-                    </a>
-                    <a class="sys" href="#systems" data-cmd="space" data-group="signals">
-                        <span class="sys-led"></span><span class="sys-name">space</span><span class="sys-url">/api/space</span><span class="sys-desc">upcoming launches, the space devs</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 06 contact: still in range, with the request form inline -->
-        <section id="contact" class="sec">
-            <p class="orbit-tag"><i></i>neptune · 30.1 au</p>
-            <h2 class="h-big"><span class="line">still</span><span class="line">in range.</span></h2>
-            <p class="lede">thirty au out and the signal still reaches. tell me what you're building and let me help you achieve it. i read everything — this is the shortest path.</p>
-
-            <div id="request-success" class="request-success" hidden>
-                <p class="kicker"><i class="live"></i> signal received</p>
-                <h3 class="h2">message received, over.</h3>
-                <p class="lede">i'll follow up at the email you left. same inbox as telep.io/contact — jon@telep.io.</p>
-                <div class="cta-row">
-                    <a class="btn ghost" href="https://x.com/telep_io" target="_blank" rel="noopener">or dm on x <span>↗</span></a>
-                </div>
-            </div>
-
-            <form id="request-form" class="request-form" novalidate>
-                <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-
-                <label>
-                    <span>name</span>
-                    <input type="text" name="name" id="name" autocomplete="name" maxlength="120" required>
-                </label>
-
-                <label>
-                    <span>email</span>
-                    <input type="email" name="email" id="email" autocomplete="email" maxlength="200" required placeholder="you@example.com">
-                </label>
-
-                <label>
-                    <span>what you need</span>
-                    <select name="need" id="need" required>
-                        <option value="" selected disabled>pick one</option>
-                        <option value="site-it">site / IT for a business</option>
-                        <option value="custom-software">custom software</option>
-                        <option value="data-integration">data / integration</option>
-                        <option value="other">other</option>
-                    </select>
-                </label>
-
-                <label>
-                    <span>message <em>optional, encouraged</em></span>
-                    <textarea name="message" id="message" rows="5" maxlength="4000" placeholder="what you're building, constraints, timeline — whatever helps"></textarea>
-                </label>
-
-                <label>
-                    <span>preferred times <em>optional, plain text</em></span>
-                    <input type="text" name="preferredTimes" id="preferredTimes" maxlength="400" placeholder="e.g. weekday mornings ET, or next thu after 4">
-                </label>
-
-                <p id="request-error" class="form-error" hidden></p>
-
-                <div class="cta-row">
-                    <button type="submit" class="btn">request time <span>→</span></button>
-                    <a class="btn ghost" href="https://telep.io/contact" target="_blank" rel="noopener">or studio contact <span>↗</span></a>
-                </div>
-            </form>
-            <p class="contact-foot">or where the code lives: <a href="https://github.com/JonTelep" target="_blank" rel="noopener">github.com/JonTelep</a> · <a href="mailto:jon@telep.io">jon@telep.io</a></p>
-        </section>
-
-        <footer>
-            <div class="footer-bar">
-                <span>jonathan telep · cleveland, oh · v1</span>
-                <span><a href="#contact">contact</a> · <a href="https://telep.io/contact" target="_blank" rel="noopener">telep.io/contact</a> · <a href="https://x.com/telep_io" target="_blank" rel="noopener">@telep_io</a></span>
-            </div>
-            <p class="other-sites">Our other sites:
-                <a href="https://telep.io/">telep.io websites for small businesses</a> ·
-                <a href="https://bloomer.news/">Bloomer News, positive AI news</a> ·
-                <a href="https://starterloot.com/">StarterLoot, free AI tools for game devs</a> ·
-                <a href="https://publaish.com/">Publaish, AI search visibility tracker</a> ·
-                <a href="https://openmedina.org/">OpenMedina, open government for Medina County</a> ·
-                <a href="https://letstalkstatistics.com/">Let's Talk Statistics, official figures with sources</a> ·
-                <a href="https://minesswept.com/">minesSwept, shared giant minesweeper</a> ·
-                <a href="https://memes.telep.io/">telep.io memes</a> ·
-                <a href="https://white.telep.io/">white.telep.io, filming light and camera test</a> ·
-                <a href="https://seo.telep.io/">AskMentions, see if AI answers mention you</a>
-            </p>
-        </footer>
-    </main>
-
-    <script type="module" src="js/landing.js?v=6"></script>
+    <footer>
+        <p class="other-sites">Our other sites:
+            <a href="https://telep.io/">telep.io websites for small businesses</a> ·
+            <a href="https://bloomer.news/">Bloomer News, positive AI news</a> ·
+            <a href="https://starterloot.com/">StarterLoot, free AI tools for game devs</a> ·
+            <a href="https://publaish.com/">Publaish, AI search visibility tracker</a> ·
+            <a href="https://openmedina.org/">OpenMedina, open government for Medina County</a> ·
+            <a href="https://letstalkstatistics.com/">Let's Talk Statistics, official figures with sources</a> ·
+            <a href="https://minesswept.com/">minesSwept, shared giant minesweeper</a> ·
+            <a href="https://memes.telep.io/">telep.io memes</a> ·
+            <a href="https://white.telep.io/">white.telep.io, filming light and camera test</a> ·
+            <a href="https://seo.telep.io/">AskMentions, see if AI answers mention you</a>
+        </p>
+    </footer>
 </body>
 </html>
