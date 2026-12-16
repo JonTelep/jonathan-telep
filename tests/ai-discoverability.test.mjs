@@ -163,10 +163,10 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
   assert.deepEqual(objects.map((item) => item[1]), pieces);
   assert.ok(objects.every((item) => item[2].length > 0));
   assert.doesNotMatch(html, /class="hit"|aria-expanded/);
-  assert.match(html, /starterloot-open/);
-  assert.match(html, /bloomer-bloom/);
-  assert.match(html, /minesswept-flag/);
-  assert.match(html, /loading="lazy"/);
+  // Desk homepage: every object is an inline SVG glyph, one per piece.
+  assert.equal([...html.matchAll(/<span class="figurine"><svg class="glyph"/g)].length, 27);
+  assert.match(html, /href="https:\/\/www\.youtube\.com\/@telep-knows"/);
+  assert.doesNotMatch(html, /#music|class="music-link"/);
   const css = await readFile('shelf.css', 'utf8');
   assert.doesNotMatch(css, /\.portrait[^{]*\{[^}]*filter\s*:/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
