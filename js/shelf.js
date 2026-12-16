@@ -1,7 +1,20 @@
-/* Two studio shelves. Narrow viewports wrap each shelf to three objects per plank. */
+/* Two studio shelves. Narrow viewports wrap each shelf to three objects per plank.
+   The description card is hover and focus only. It closes when the page is shown again. */
 const host = document.getElementById('projects');
 const narrow = window.matchMedia('(max-width: 1099px)');
-const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const coarse = window.matchMedia('(hover: none) and (pointer: coarse)');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function syncPointer() {
+    document.documentElement.classList.toggle('fine-pointer', !coarse.matches);
+}
+
+syncPointer();
+coarse.addEventListener('change', syncPointer);
+
+let suppressHover = false;
+let restX = null;
+let restY = null;
 
 function bands() {
     return [...host.querySelectorAll('.band')];
@@ -11,18 +24,43 @@ function pieces() {
     return [...host.querySelectorAll('.piece')];
 }
 
-function setOpen(piece, open) {
-    piece.classList.toggle('is-open', open);
-    const button = piece.querySelector('.hit');
-    if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
+function closePiece(piece) {
+    piece.classList.remove('is-open', 'is-hot', 'is-touching');
     const visit = piece.querySelector('.visit');
-    if (visit) visit.tabIndex = open ? 0 : -1;
+    if (visit) visit.tabIndex = -1;
 }
 
-function closeOthers(except) {
-    pieces().forEach((piece) => {
-        if (piece !== except) setOpen(piece, false);
-    });
+function closeAll() {
+    pieces().forEach(closePiece);
+    const active = document.activeElement;
+    if (active && host.contains(active)) active.blur();
+}
+
+/* Drop a stuck card after Back, a tab switch, or leaving the page.
+   Ignore a hover that is still sitting on the same pixel until the pointer actually moves. */
+function dismiss() {
+    closeAll();
+    suppressHover = true;
+    restX = null;
+    restY = null;
+}
+
+function hoverUnlocked(event) {
+    if (event.pointerType === 'touch' || coarse.matches) return false;
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+        document.documentElement.classList.remove('from-touch');
+    }
+    if (!suppressHover) return true;
+    if (restX === null) {
+        restX = event.clientX;
+        restY = event.clientY;
+        return false;
+    }
+    if (Math.hypot(event.clientX - restX, event.clientY - restY) < 4) return false;
+    suppressHover = false;
+    restX = null;
+    restY = null;
+    return true;
 }
 
 function nudge(piece) {
@@ -35,6 +73,12 @@ function nudge(piece) {
     if (rect.left < pad) shift = pad - rect.left;
     else if (rect.right > window.innerWidth - pad) shift = window.innerWidth - pad - rect.right;
     if (shift) card.style.setProperty('--nudge', `${Math.round(shift)}px`);
+}
+
+function show(piece) {
+    if (piece.classList.contains('is-hot')) return;
+    piece.classList.add('is-hot');
+    nudge(piece);
 }
 
 function layout() {
@@ -62,38 +106,62 @@ function layout() {
 
 layout();
 
-if (fine) {
-    host.addEventListener('pointerover', (event) => {
-        const piece = event.target.closest('.piece');
-        if (!piece || piece.classList.contains('is-hot')) return;
-        piece.classList.add('is-hot');
-        nudge(piece);
-    });
-    host.addEventListener('pointerout', (event) => {
-        const piece = event.target.closest('.piece');
-        if (!piece) return;
-        const next = event.relatedTarget && event.relatedTarget.closest
-            ? event.relatedTarget.closest('.piece')
-            : null;
-        if (next === piece) return;
-        piece.classList.remove('is-hot');
-    });
-}
+host.addEventListener('pointerover', (event) => {
+    if (!hoverUnlocked(event)) return;
+    const piece = event.target.closest('.piece');
+    if (!piece || !host.contains(piece)) return;
+    show(piece);
+});
+
+host.addEventListener('pointermove', (event) => {
+    if (!hoverUnlocked(event)) return;
+    const piece = event.target.closest('.piece');
+    if (!piece || !host.contains(piece)) return;
+    show(piece);
+});
+
+host.addEventListener('pointerout', (event) => {
+    const piece = event.target.closest('.piece');
+    if (!piece || !host.contains(piece)) return;
+    const next = event.relatedTarget && event.relatedTarget.closest
+        ? event.relatedTarget.closest('.piece')
+        : null;
+    if (next === piece) return;
+    piece.classList.remove('is-hot');
+});
+
+host.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch') return;
+    document.documentElement.classList.add('from-touch');
+    if (reduced.matches) return;
+    const object = event.target.closest('a.object');
+    if (!object || !host.contains(object)) return;
+    const piece = object.closest('.piece');
+    piece.classList.add('is-touching');
+    window.setTimeout(() => piece.classList.remove('is-touching'), 250);
+});
 
 host.addEventListener('click', (event) => {
-    const button = event.target.closest('.hit');
-    if (!button || !host.contains(button)) return;
-    event.preventDefault();
-    const piece = button.closest('.piece');
-    const open = !piece.classList.contains('is-open');
-    closeOthers(open ? piece : null);
-    setOpen(piece, open);
-    if (open) nudge(piece);
+    const link = event.target.closest('a.object, a.visit');
+    if (!link || !host.contains(link)) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const piece = link.closest('.piece');
+    window.setTimeout(() => {
+        if (!piece) return;
+        piece.classList.remove('is-open', 'is-hot');
+        const visit = piece.querySelector('.visit');
+        if (visit) visit.tabIndex = -1;
+        if (piece.contains(document.activeElement)) document.activeElement.blur();
+        suppressHover = true;
+        restX = null;
+        restY = null;
+    }, 0);
 });
 
 host.addEventListener('focusin', (event) => {
+    if (coarse.matches || document.documentElement.classList.contains('from-touch')) return;
     const piece = event.target.closest('.piece');
-    if (!piece) return;
+    if (!piece || !host.contains(piece)) return;
     const visit = piece.querySelector('.visit');
     if (visit) visit.tabIndex = 0;
     nudge(piece);
@@ -101,22 +169,42 @@ host.addEventListener('focusin', (event) => {
 
 host.addEventListener('focusout', (event) => {
     const piece = event.target.closest('.piece');
-    if (!piece) return;
+    if (!piece || !host.contains(piece)) return;
     requestAnimationFrame(() => {
-        if (piece.contains(document.activeElement) || piece.classList.contains('is-open')) return;
+        if (piece.contains(document.activeElement)) return;
         const visit = piece.querySelector('.visit');
         if (visit) visit.tabIndex = -1;
     });
 });
 
 document.addEventListener('click', (event) => {
-    if (!event.target.closest('.piece')) closeOthers(null);
+    if (event.target.closest('#projects .piece')) return;
+    dismiss();
 });
 
 document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    closeOthers(null);
-    if (document.activeElement && host.contains(document.activeElement)) document.activeElement.blur();
+    if (event.key === 'Escape') {
+        dismiss();
+        return;
+    }
+    document.documentElement.classList.remove('from-touch');
+});
+
+window.addEventListener('pageshow', (event) => {
+    closeAll();
+    if (event.persisted) {
+        suppressHover = true;
+        restX = null;
+        restY = null;
+    }
+});
+
+document.addEventListener('visibilitychange', () => {
+    dismiss();
+});
+
+window.addEventListener('pagehide', () => {
+    dismiss();
 });
 
 narrow.addEventListener('change', layout);
