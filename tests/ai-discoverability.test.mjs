@@ -9,7 +9,7 @@ const sameAs = [
   'https://telep.io',
   'https://bark.telep.io',
   'https://sumvid.app',
-  'https://telep.tools',
+  'https://minesswept.com',
 ];
 
 test('llms.txt is a short markdown index, not HTML', async () => {
@@ -115,8 +115,10 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
   assert.equal(person.founder['@id'], telep['@id']);
   assert.equal(telep.url, 'https://telep.io');
   for (const url of sameAs) assert.ok(person.sameAs.includes(url), url);
+  assert.doesNotMatch(match[1], /telep\.tools/);
   const serialized = JSON.stringify(data).toLowerCase();
   assert.doesNotMatch(serialized, /wikidata/);
+  assert.doesNotMatch(serialized, /telep\.tools/);
   assert.ok(person.knowsAbout.length >= 8);
   assert.match(html, /rel="describedby" href="https:\/\/jonathantelep\.com\/llms\.txt"/);
   assert.match(html, /<h1 class="name">Jonathan Telep<\/h1>/);
@@ -145,6 +147,10 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
     'https://publaish.com/refunds',
   ]);
   assert.ok(html.includes('>Visit</'));
+  const objects = [...html.matchAll(/<a class="object" href="([^"]+)" target="_blank" rel="noopener noreferrer" aria-label="Visit ([^"]+)"/g)];
+  assert.deepEqual(objects.map((item) => item[1]), pieces);
+  assert.ok(objects.every((item) => item[2].length > 0));
+  assert.doesNotMatch(html, /class="hit"|aria-expanded/);
   assert.match(html, /starterloot-open/);
   assert.match(html, /bloomer-bloom/);
   assert.match(html, /minesswept-flag/);
@@ -152,6 +158,13 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
   const css = await readFile('shelf.css', 'utf8');
   assert.doesNotMatch(css, /\.portrait[^{]*\{[^}]*filter\s*:/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /\.object:focus-visible/);
+  const shelf = await readFile('js/shelf.js', 'utf8');
+  assert.match(shelf, /pageshow/);
+  assert.match(shelf, /visibilitychange/);
+  assert.match(shelf, /pagehide/);
+  assert.match(shelf, /Escape/);
+  assert.match(shelf, /closest\('\.piece'\)/);
 });
 
 test('nginx serves crawler files as text/plain without SPA fallback', async () => {

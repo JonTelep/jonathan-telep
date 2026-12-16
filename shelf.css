@@ -139,9 +139,9 @@ a { color: inherit; }
     align-items: center;
 }
 
-.piece:is(.is-hot, .is-open, :focus-within, :hover) { z-index: 4; }
+.piece:is(.is-hot, :focus-within, .is-touching) { z-index: 4; }
 
-.hit {
+.object {
     appearance: none;
     background: none;
     border: 0;
@@ -154,13 +154,14 @@ a { color: inherit; }
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-decoration: none;
     touch-action: manipulation;
+    border-radius: 8px;
 }
 
-.hit:focus-visible {
+.object:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 4px;
-    border-radius: 8px;
 }
 
 .figurine {
@@ -193,15 +194,31 @@ a { color: inherit; }
 
 .shot.alt { opacity: 0; }
 
-.piece:is(.is-hot, .is-open, :focus-within, :hover) .figurine { transform: translateY(-16px); }
+html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .figurine { transform: translateY(-16px); }
 
-.piece:is(.is-hot, .is-open, :focus-within, :hover) .shot img {
+html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .shot img {
     filter: drop-shadow(0 22px 12px rgba(40, 32, 24, 0.22));
 }
 
-.piece:is(.is-hot, .is-open, :focus-within, :hover) .shot.alt { opacity: 1; }
+html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .shot.alt { opacity: 1; }
 
-.piece:is(.is-hot, .is-open, :focus-within, :hover) .shot.rest.has-alt { opacity: 0; }
+html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .shot.rest.has-alt { opacity: 0; }
+
+.piece.is-touching .figurine {
+    transform: translateY(-16px);
+    transition-duration: 0.2s;
+}
+
+.piece.is-touching .shot,
+.piece.is-touching .shot img { transition-duration: 0.2s; }
+
+.piece.is-touching .shot img {
+    filter: drop-shadow(0 22px 12px rgba(40, 32, 24, 0.22));
+}
+
+.piece.is-touching .shot.alt { opacity: 1; }
+
+.piece.is-touching .shot.rest.has-alt { opacity: 0; }
 
 .label {
     height: var(--label-h);
@@ -238,8 +255,10 @@ a { color: inherit; }
     position: absolute;
     left: 50%;
     bottom: calc(100% + 8px);
-    width: max-content;
-    max-width: 230px;
+    width: 1px;
+    height: 1px;
+    max-width: 1px;
+    overflow: hidden;
     padding: 10px 12px 12px;
     background: var(--card);
     border: 1px solid var(--line);
@@ -253,22 +272,24 @@ a { color: inherit; }
     z-index: 5;
 }
 
-.piece:is(.is-hot, .is-open, :focus-within, :hover) .caption {
-    opacity: 1;
-    pointer-events: auto;
-    width: max-content;
-    height: auto;
-    max-width: 230px;
-    overflow: visible;
-    transform: translateX(calc(-50% + var(--nudge, 0px))) translateY(0);
+.caption::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 14px;
 }
 
-.piece:not(:is(.is-hot, .is-open, :focus-within, :hover)) .caption {
-    width: 1px;
-    height: 1px;
-    max-width: 1px;
-    overflow: hidden;
-}
+html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .caption {
+        opacity: 1;
+        pointer-events: auto;
+        width: max-content;
+        height: auto;
+        max-width: min(230px, 78vw);
+        overflow: visible;
+        transform: translateX(calc(-50% + var(--nudge, 0px))) translateY(0);
+    }
 
 .caption strong {
     display: block;
@@ -341,59 +362,75 @@ a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="wiggle"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="wiggle"] .shot img {
         animation: wiggle 0.7s ease;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="glint"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="glint"] .shot img {
         animation: tilt 0.8s ease;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="glint"] .figurine::after {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="glint"] .figurine::after {
         animation: sweep 0.75s ease;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="pulse"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="pulse"] .shot img {
         animation: pulse 0.55s ease 2;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="tilt"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="tilt"] .shot img {
         animation: screen 0.7s ease;
         transform-origin: center bottom;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="rustle"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="rustle"] .shot img {
         animation: rustle 0.7s ease;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="rise"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="rise"] .shot img {
         animation: rise 0.7s ease;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="bounce"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="bounce"] .shot img {
         animation: bounce 0.6s ease;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="stamp"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="stamp"] .shot img {
         animation: stamp 0.55s ease;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="swing"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="swing"] .shot img {
         animation: swing 0.7s ease;
         transform-origin: center top;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="tip"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="tip"] .shot img {
         animation: tip 0.8s ease;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="bob"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="bob"] .shot img {
         animation: bob 0.7s ease;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover)[data-motion="fly"] .shot img {
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within)[data-motion="fly"] .shot img {
         animation: fly 0.65s ease forwards;
     }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .piece.is-touching[data-motion="wiggle"] .shot img { animation: wiggle 0.25s ease; }
+    .piece.is-touching[data-motion="glint"] .shot img { animation: tilt 0.25s ease; }
+    .piece.is-touching[data-motion="glint"] .figurine::after { animation: sweep 0.25s ease; }
+    .piece.is-touching[data-motion="pulse"] .shot img { animation: pulse 0.25s ease; }
+    .piece.is-touching[data-motion="tilt"] .shot img { animation: screen 0.25s ease; transform-origin: center bottom; }
+    .piece.is-touching[data-motion="rustle"] .shot img { animation: rustle 0.25s ease; }
+    .piece.is-touching[data-motion="rise"] .shot img { animation: rise 0.25s ease; }
+    .piece.is-touching[data-motion="bounce"] .shot img { animation: bounce 0.25s ease; }
+    .piece.is-touching[data-motion="stamp"] .shot img { animation: stamp 0.25s ease; }
+    .piece.is-touching[data-motion="swing"] .shot img { animation: swing 0.25s ease; transform-origin: center top; }
+    .piece.is-touching[data-motion="tip"] .shot img { animation: tip 0.25s ease; }
+    .piece.is-touching[data-motion="bob"] .shot img { animation: bob 0.25s ease; }
+    .piece.is-touching[data-motion="fly"] .shot img { animation: fly 0.25s ease; }
 }
 
 @keyframes wiggle {
@@ -480,7 +517,8 @@ a { color: inherit; }
         animation: none;
     }
 
-    .piece:is(.is-hot, .is-open, :focus-within, :hover) .figurine { transform: none; }
+    html.fine-pointer:not(.from-touch) .piece:is(.is-hot, :focus-within) .figurine,
+    .piece.is-touching .figurine { transform: none; }
 
     .figurine::after { opacity: 0; }
 }
@@ -496,7 +534,6 @@ a { color: inherit; }
     .top { padding: 22px 18px 0; }
     .shelves { margin-top: 48px; }
     .label { font-size: 12px; padding-top: 14px; }
-    .caption { max-width: min(230px, 78vw); }
 }
 
 @media (max-width: 420px) {
