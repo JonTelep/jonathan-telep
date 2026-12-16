@@ -24,6 +24,7 @@ export const STATIC_FILES = [
   'request.html',
   'terminal.html',
   'landing.css',
+  'shelf.css',
   'style.css',
   'llms.txt',
   'llms-full.txt',

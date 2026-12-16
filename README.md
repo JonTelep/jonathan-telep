@@ -2,7 +2,7 @@
 
 Personal site for Jonathan Telep, senior software engineer in Cleveland, Ohio.
 
-- `/` — the v1 landing page (`index.html`, `landing.css`, `js/landing.js`): hero, about (with a live embedded terminal), what I build, projects, a **Systems** directory of everything online, and contact. Live Cleveland weather, mortgage rate, and next-launch ticker.
+- `/` is a studio shelf (`index.html`, `shelf.css`, `js/shelf.js`) of the things Jonathan Telep has built.
 - `/request` — short business-inquiry form. Posts to `/api/request`, delivered by Resend to `jon@telep.io` (same inbox as [telep.io/contact](https://telep.io/contact)).
 - `/terminal` — the full terminal + Notepad++-style editor desktop (`terminal.html`, `style.css`, `js/main.js`). Same virtual filesystem and commands as before.
 

@@ -119,9 +119,28 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
   assert.doesNotMatch(serialized, /wikidata/);
   assert.ok(person.knowsAbout.length >= 8);
   assert.match(html, /rel="describedby" href="https:\/\/jonathantelep\.com\/llms\.txt"/);
-  assert.match(html, /<a class="btn" href="#contact">work with me/);
-  assert.match(html, /<form id="request-form"/);
-  assert.match(html, /or studio contact/);
+  assert.match(html, /<h1 class="name">Jonathan Telep<\/h1>/);
+  assert.match(html, /I make things for the internet\./);
+  assert.match(html, /src="public\/jon\.png"/);
+  assert.doesNotMatch(html, /<form id="request-form"/);
+  assert.doesNotMatch(html, /\u2013|\u2014|&ndash;|&mdash;/);
+  const pieces = [...html.matchAll(/<a class="piece"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(pieces.length, 17);
+  for (const href of [
+    'https://dedi.run',
+    'https://thepriceofkings.com',
+    'https://starterloot.com',
+    'https://sumvid.app',
+    'https://bloomer.news',
+    'https://telep.io',
+    'https://news.telep.io',
+    'https://minesswept.com',
+    'https://openmedina.org',
+    'https://publaish.com',
+    'https://telep.tools',
+  ]) assert.ok(pieces.includes(href), href);
+  assert.ok(!pieces.some((href) => href.includes('letstalkstatistics')));
+  assert.ok(html.includes('>Visit</'));
 });
 
 test('nginx serves crawler files as text/plain without SPA fallback', async () => {
