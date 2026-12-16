@@ -1,5 +1,6 @@
-/* Two studio shelves. Narrow viewports wrap each shelf to three objects per plank.
-   The description card is hover and focus only. It closes when the page is shown again. */
+/* Studio shelves. Narrow viewports wrap each shelf to three objects per plank.
+   The description card is hover and focus only. It opens upward, and drops below
+   the object when that would cover the header. It closes when the page is shown again. */
 const host = document.getElementById('projects');
 const narrow = window.matchMedia('(max-width: 1099px)');
 const coarse = window.matchMedia('(hover: none) and (pointer: coarse)');
@@ -66,8 +67,15 @@ function hoverUnlocked(event) {
 function nudge(piece) {
     const card = piece.querySelector('.caption');
     if (!card) return;
+    card.classList.remove('is-below');
     card.style.setProperty('--nudge', '0px');
-    const rect = card.getBoundingClientRect();
+    const header = document.querySelector('.top');
+    const limit = (header ? header.getBoundingClientRect().bottom : 0) + 14;
+    let rect = card.getBoundingClientRect();
+    if (rect.top < limit) {
+        card.classList.add('is-below');
+        rect = card.getBoundingClientRect();
+    }
     const pad = 12;
     let shift = 0;
     if (rect.left < pad) shift = pad - rect.left;
@@ -101,6 +109,9 @@ function layout() {
         }
         band.replaceChildren(frag);
         band.dataset.laid = String(per);
+    });
+    pieces().forEach((piece) => {
+        if (piece.classList.contains('is-hot') || piece.matches(':focus-within')) nudge(piece);
     });
 }
 
