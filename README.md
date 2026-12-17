@@ -68,7 +68,7 @@ Projects/
 ```
 
 Requires Node.js 22+ and Podman or Docker. If Node is installed with mise but
-not selected, the Makefile uses Node 26.7.0 through mise. On first launch, the
+not selected, the Makefile uses Node 26.15.1 through mise. On first launch, the
 runner installs dependencies using `../visualize-postgres/frontend/package-lock.json`
 and builds that repository's Python parser image. Subsequent launches reuse
 those dependencies and container build caches. No PostgreSQL database is needed.

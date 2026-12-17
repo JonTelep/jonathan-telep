@@ -19,7 +19,7 @@ all: build run
 # Node 22+; use an installed mise Node when the shell has no configured version.
 dev:
 	@if node --version >/dev/null 2>&1 && npm --version >/dev/null 2>&1; then npm run dev; \
-	elif command -v mise >/dev/null 2>&1; then mise exec node@26.7.0 -- npm run dev; \
+	elif command -v mise >/dev/null 2>&1; then mise exec node@26.15.1 -- npm run dev; \
 	else echo "Install Node.js 22+ to run make dev"; exit 1; fi
 
 build:
