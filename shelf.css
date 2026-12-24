@@ -64,6 +64,7 @@ a { color: inherit; }
 .row-9 .items, .shelf:not(.peg) .items { }
 @media (min-width: 1100px) {
   .shelf:not(.peg) .items.n9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .shelf:not(.peg) .items.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .shelf:not(.peg) .items.n6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .shelf.peg .items { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }

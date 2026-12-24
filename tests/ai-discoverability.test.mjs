@@ -140,9 +140,7 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
     'https://minesswept.com',
     'https://openmedina.org',
     'https://publaish.com',
-    'https://tariffrefundready.com',
     'https://agenticcommercecheck.com',
-    'https://aichatbotlaws.com',
     'https://easydataquality.com',
     'https://publaish.com/refunds',
     'https://github.com/JonTelep/jclip',
@@ -164,7 +162,7 @@ test('homepage JSON-LD is a Person + Organization graph', async () => {
   assert.ok(objects.every((item) => item[2].length > 0));
   assert.doesNotMatch(html, /class="hit"|aria-expanded/);
   // Desk homepage: every object is an inline SVG glyph, one per piece.
-  assert.equal([...html.matchAll(/<span class="figurine"><svg class="glyph"/g)].length, 27);
+  assert.equal([...html.matchAll(/<span class="figurine"><svg class="glyph"/g)].length, 25);
   assert.match(html, /href="https:\/\/www\.youtube\.com\/@telep-knows"/);
   assert.doesNotMatch(html, /#music|class="music-link"/);
   const css = await readFile('shelf.css', 'utf8');
